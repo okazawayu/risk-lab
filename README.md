@@ -25,5 +25,9 @@ ITガバナンス・IT-BCP・インシデント対応の体系知識と、公的
 - このリポジトリは公開されている。**KPMGの資料・クライアント案件の情報は置かない。**
 - 動向の要約はAIが生成したもの。正確な内容は必ずリンク先の一次資料で確認する。
 - 単元の内容は `data/units.json` の `asOf` の日付時点。法令・ガイドラインの改正時に更新する。
-- 取得元を追加するときは `scripts/feeds.json` に `{ "source": "名前", "url": "RSSのURL" }` を追記する。
-- 動作確認だけをしたい場合：`DRY_RUN=1 python scripts/fetch_news.py`
+- 取得元は `scripts/feeds.json` で管理する。形式は3種類。
+  - RSS/Atom：`{ "source": "名前", "url": "RSSのURL" }`
+  - 新着一覧ページ：`{ "source": "名前", "type": "html", "url": "一覧ページのURL", "href_pattern": "記事URLの正規表現", "date_position": "before または after" }`（日付がタイトルの前か後か。既定は before）
+  - CSV（国家サイバー統括室）：`{ "source": "名前", "type": "csv", "url": "CSVのURL" }`
+  - URL内の `{year}` は実行時の年に置き換わる。
+- 取得だけを試す場合：Actions → Run workflow で「取得だけを試す」にチェックを入れて実行する（要約・保存・公開はしない）。ログに各取得元の最新5件が出る。
