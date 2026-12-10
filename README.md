@@ -6,10 +6,10 @@ ITガバナンス・IT-BCP・インシデント対応の体系知識と、公的
 
 - `index.html` / `app.js` / `style.css` / `sw.js`：画面（静的サイト、GitHub Pagesで公開）
 - `data/units.json`：体系知識の単元（3領域 × 基礎5・応用5、確認問題、一次資料リンク）
-- `data/news.json`：最新動向（GitHub Actionsが月・水・金の朝に自動更新）
+- `data/news.json`：最新動向（GitHub Actionsが毎朝自動更新）
 - `scripts/fetch_news.py`：RSS取得 → Gemini APIで要約・タグ付け → `news.json` 更新
 - `scripts/feeds.json`：取得元の一覧
-- `.github/workflows/update-and-deploy.yml`：月・水・金の6:00（JST）の自動更新と、push時の公開
+- `.github/workflows/update-and-deploy.yml`：毎日6:00（JST）の自動更新と、push時の公開
 
 ## 初期設定
 
