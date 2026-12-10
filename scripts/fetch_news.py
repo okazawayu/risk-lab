@@ -219,8 +219,9 @@ def fetch_source(feed: dict, debug: bool = False) -> list[dict]:
                 if ref.startswith("/") and ref.endswith(".js"):
                     try:
                         js = http_get(urljoin_(url, ref)).decode("utf-8", "ignore")
-                        for hit in sorted(set(re.findall(r'["\'`]([^"\'`\s]*(?:json|api|news)[^"\'`\s]*)["\'`]', js)))[:40]:
-                            print(f"    [debug]   JS内: {hit[:150]}")
+                        for kw in ("newsList", "fetch(", "ajax", "XMLHttpRequest", ".json", ".xml", ".csv"):
+                            for mm in list(re.finditer(re.escape(kw), js))[:3]:
+                                print(f"    [debug]   JS[{kw}]: {js[max(0, mm.start() - 160):mm.end() + 160]!r}")
                     except Exception as e:
                         print(f"    [debug]   JS取得失敗 {e}")
             anchors = ANCHOR_RE.findall(text)
