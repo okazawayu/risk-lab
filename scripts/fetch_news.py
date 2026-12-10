@@ -139,15 +139,25 @@ DATE_PATTERNS = [
 ANCHOR_RE = re.compile(r'(?is)<a\b[^>]*href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>')
 
 
-def find_date(text: str) -> datetime | None:
+def find_dates(text: str) -> list[tuple[int, datetime]]:
+    """文中の日付を (位置, 日時) で返す。明日以降の日付（締切日など）は除外する。"""
+    limit = datetime.now(JST) + timedelta(days=1)
+    found = []
     for pat, conv in DATE_PATTERNS:
         for m in pat.finditer(text):
             try:
                 y, mo, d = conv(m)
-                return datetime(y, mo, d, 12, 0, tzinfo=JST)
+                dt = datetime(y, mo, d, 12, 0, tzinfo=JST)
             except (ValueError, TypeError):
                 continue
-    return None
+            if dt <= limit:
+                found.append((m.start(), dt))
+    return sorted(found, key=lambda x: x[0])
+
+
+def find_date(text: str) -> datetime | None:
+    dates = find_dates(text)
+    return dates[0][1] if dates else None
 
 
 def parse_html_list(html_text: str, base_url: str, source: str, href_pattern: str | None) -> list[dict]:
@@ -168,10 +178,16 @@ def parse_html_list(html_text: str, base_url: str, source: str, href_pattern: st
         if pat and not pat.search(url):
             last_end = m.end()
             continue
-        # 直前のリンクの終わりから、このリンクの直後150文字までを「同じ項目」とみなす
-        window = strip_tags(body[max(last_end, m.start() - 400):m.start()] + " " + inner + " " + body[m.end():m.end() + 150])
+        # 優先1：リンク文字列そのものに含まれる日付
+        # 優先2：直前のリンクの終わりからこのリンクまでの間で、最もリンクに近い日付
+        # 優先3：リンクの直後150文字以内で最初の日付
+        before = strip_tags(body[max(last_end, m.start() - 400):m.start()])
+        after = strip_tags(body[m.end():m.end() + 150])
         last_end = m.end()
-        d = find_date(window)
+        d = find_date(inner)
+        if not d:
+            b = find_dates(before)
+            d = b[-1][1] if b else find_date(after)
         if not d:
             continue
         seen_urls.add(url)
@@ -179,11 +195,19 @@ def parse_html_list(html_text: str, base_url: str, source: str, href_pattern: st
     return items
 
 
-def fetch_source(feed: dict) -> list[dict]:
+def fetch_source(feed: dict, debug: bool = False) -> list[dict]:
     url = feed["url"].replace("{year}", str(datetime.now(JST).year))
     raw = http_get(url)
     if feed.get("type") == "html":
-        return parse_html_list(decode_html(raw), url, feed["source"], feed.get("href_pattern"))
+        text = decode_html(raw)
+        items = parse_html_list(text, url, feed["source"], feed.get("href_pattern"))
+        if debug and not items:
+            anchors = ANCHOR_RE.findall(text)
+            print(f"    [debug] {len(raw)} bytes, リンク {len(anchors)} 個")
+            for href, inner in anchors[:40]:
+                print(f"    [debug] {strip_tags(inner)[:40]!r} -> {href[:100]}")
+            print("    [debug] 本文:", strip_tags(re.sub(r'(?is)<(script|style)[^>]*>.*?</\1>', ' ', text))[:800])
+        return items
     return parse_feed(raw, feed["source"])
 
 
@@ -306,7 +330,7 @@ def main() -> int:
     candidates: list[dict] = []
     for feed in json.loads(FEEDS_PATH.read_text(encoding="utf-8")):
         try:
-            parsed = fetch_source(feed)
+            parsed = fetch_source(feed, debug=dry_run)
             print(f"[feed] {feed['source']}: {len(parsed)} items")
             if dry_run:
                 for it in sorted(parsed, key=lambda x: x["published_dt"] or now, reverse=True)[:5]:
