@@ -384,8 +384,7 @@ def main() -> int:
                 continue
             d = it["published_dt"]
             if d and d < now - timedelta(days=LOOKBACK_DAYS):
-                seen.add(iid)
-                continue
+                continue  # 古い記事は処理済みにせず、単に対象外とする
             it["id"] = iid
             candidates.append(it)
 
