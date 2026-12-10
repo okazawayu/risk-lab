@@ -31,7 +31,7 @@ FEEDS_PATH = Path(__file__).resolve().parent / "feeds.json"
 JST = timezone(timedelta(hours=9))
 UA = "Mozilla/5.0 (compatible; risk-lab-news/1.0; personal learning app)"
 KEEP_DAYS = 120          # news.json に残す期間
-LOOKBACK_DAYS = 10       # これより古い記事は新規要約しない
+LOOKBACK_DAYS = 45       # これより古い記事は新規要約しない（更新頻度の低い取得元のため長めに設定）
 MAX_ITEMS_KEPT = 400
 
 NS = {
