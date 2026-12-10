@@ -1,0 +1,6 @@
+[
+  { "source": "JPCERT/CC", "url": "https://www.jpcert.or.jp/rss/jpcert.rdf" },
+  { "source": "IPA", "url": "https://www.ipa.go.jp/security/rss/alert.rdf" },
+  { "source": "金融庁", "url": "https://www.fsa.go.jp/fsaNewsListAll_rss2.xml" },
+  { "source": "経済産業省", "url": "https://www.meti.go.jp/ml_index_release_atom.xml" }
+]

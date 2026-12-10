@@ -1,0 +1,260 @@
+"""公的機関のRSSから新着を取得し、Gemini APIで要約・タグ付けして data/news.json を更新する。
+
+標準ライブラリだけで動作する。環境変数:
+  GEMINI_API_KEY  必須（GitHub Actions の Secrets に登録）
+  GEMINI_MODEL    任意（既定: gemini-3.5-flash-lite）
+  MAX_NEW_ITEMS   任意（1回の実行で要約する最大件数、既定: 20）
+  DRY_RUN=1       Gemini を呼ばずにRSS取得だけ確認する
+"""
+from __future__ import annotations
+
+import hashlib
+import html
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+NEWS_PATH = ROOT / "data" / "news.json"
+UNITS_PATH = ROOT / "data" / "units.json"
+FEEDS_PATH = Path(__file__).resolve().parent / "feeds.json"
+
+JST = timezone(timedelta(hours=9))
+UA = "Mozilla/5.0 (compatible; risk-lab-news/1.0; personal learning app)"
+KEEP_DAYS = 120          # news.json に残す期間
+LOOKBACK_DAYS = 10       # これより古い記事は新規要約しない
+MAX_ITEMS_KEPT = 400
+
+NS = {
+    "rss1": "http://purl.org/rss/1.0/",
+    "dc": "http://purl.org/dc/elements/1.1/",
+    "atom": "http://www.w3.org/2005/Atom",
+}
+
+
+def http_get(url: str, timeout: int = 30) -> bytes:
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=timeout) as res:
+        return res.read()
+
+
+def parse_date(text: str | None) -> datetime | None:
+    if not text:
+        return None
+    text = text.strip().replace(" JST", " +0900")
+    try:
+        d = parsedate_to_datetime(text)
+    except (TypeError, ValueError):
+        try:
+            d = datetime.fromisoformat(text.replace("Z", "+00:00"))
+        except ValueError:
+            return None
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=JST)
+    return d
+
+
+def strip_tags(s: str | None) -> str:
+    s = re.sub(r"<[^>]+>", " ", s or "")
+    return re.sub(r"\s+", " ", html.unescape(s)).strip()
+
+
+def parse_feed(xml_bytes: bytes, source: str) -> list[dict]:
+    root = ET.fromstring(xml_bytes)
+    items: list[dict] = []
+
+    def add(title, link, date, desc):
+        if title and link:
+            items.append({
+                "source": source,
+                "title": strip_tags(title),
+                "url": link.strip(),
+                "published_dt": parse_date(date),
+                "description": strip_tags(desc)[:1200],
+            })
+
+    # RSS 2.0
+    for it in root.iter("item"):
+        add(it.findtext("title"), it.findtext("link"), it.findtext("pubDate") or it.findtext("{%s}date" % NS["dc"]), it.findtext("description"))
+    # RSS 1.0 (RDF)
+    for it in root.iter("{%s}item" % NS["rss1"]):
+        add(it.findtext("{%s}title" % NS["rss1"]), it.findtext("{%s}link" % NS["rss1"]),
+            it.findtext("{%s}date" % NS["dc"]), it.findtext("{%s}description" % NS["rss1"]))
+    # Atom
+    for it in root.iter("{%s}entry" % NS["atom"]):
+        link_el = it.find("{%s}link" % NS["atom"])
+        link = link_el.get("href") if link_el is not None else None
+        add(it.findtext("{%s}title" % NS["atom"]), link,
+            it.findtext("{%s}updated" % NS["atom"]) or it.findtext("{%s}published" % NS["atom"]),
+            it.findtext("{%s}summary" % NS["atom"]) or it.findtext("{%s}content" % NS["atom"]))
+    return items
+
+
+def page_text(url: str, limit: int = 4000) -> str:
+    """記事本文の先頭部分を取得する（失敗しても処理は続ける）。"""
+    try:
+        raw = http_get(url, timeout=20)
+    except Exception:
+        return ""
+    for enc in ("utf-8", "shift_jis", "euc_jp"):
+        try:
+            text = raw.decode(enc)
+            break
+        except UnicodeDecodeError:
+            continue
+    else:
+        text = raw.decode("utf-8", errors="ignore")
+    text = re.sub(r"(?is)<(script|style|nav|header|footer)[^>]*>.*?</\1>", " ", text)
+    return strip_tags(text)[:limit]
+
+
+def item_id(url: str) -> str:
+    return hashlib.sha1(url.encode("utf-8")).hexdigest()[:16]
+
+
+def build_prompt(item: dict, body: str, catalog: str) -> str:
+    return f"""あなたはサイバーセキュリティ・ITガバナンス領域のリスクコンサルタントの学習を支援する編集者です。
+次の公的機関の発表を読み、JSONだけを返してください。
+
+# 判定基準
+relevant: サイバーセキュリティ、ITガバナンス、IT-BCP・事業継続、インシデント対応、情報管理、関連する法令・規制・ガイドラインに関係する場合は true。
+採用募集、人事、会議の開催案内だけ、無関係な金融行政などは false。
+
+# 出力形式（relevant が false の場合は他の項目を空にする）
+{{
+  "relevant": true,
+  "summary": ["要点1", "要点2", "要点3"],
+  "insight": "どの業界のクライアントに、どの管理策・論点で影響するかを1〜2文で",
+  "tags": ["関連する単元ID（下の一覧から最大3つ。該当なしなら領域ID gov/bcp/ir のいずれか）"]
+}}
+
+# ルール
+- 要約は発表に書かれている事実だけで書く。推測や発表にない数字・日付を加えない。
+- 1つの要点は60字以内の日本語。
+- tags は一覧にあるIDだけを使う。
+
+# 単元一覧
+{catalog}
+
+# 発表
+発表元: {item['source']}
+タイトル: {item['title']}
+URL: {item['url']}
+RSSの説明: {item['description']}
+本文の抜粋: {body}
+"""
+
+
+def call_gemini(prompt: str, api_key: str, model: str) -> dict:
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    payload = {
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"},
+    }
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
+        method="POST",
+    )
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=90) as res:
+                data = json.loads(res.read())
+            text = data["candidates"][0]["content"]["parts"][0]["text"]
+            return json.loads(text)
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 503) and attempt < 2:
+                time.sleep(10 * (attempt + 1))
+                continue
+            raise RuntimeError(f"Gemini API error {e.code}: {e.read()[:300]!r}") from e
+    raise RuntimeError("Gemini API: retries exhausted")
+
+
+def main() -> int:
+    api_key = os.environ.get("GEMINI_API_KEY", "")
+    model = os.environ.get("GEMINI_MODEL") or "gemini-3.5-flash-lite"
+    max_new = int(os.environ.get("MAX_NEW_ITEMS") or 20)
+    dry_run = os.environ.get("DRY_RUN") == "1"
+    if not api_key and not dry_run:
+        print("GEMINI_API_KEY が設定されていません", file=sys.stderr)
+        return 1
+
+    units = json.loads(UNITS_PATH.read_text(encoding="utf-8"))
+    valid_tags = {u["id"] for u in units["units"]} | {d["id"] for d in units["domains"]}
+    catalog = "\n".join(f"- {u['id']}: {u['title']}" for u in units["units"])
+
+    news = json.loads(NEWS_PATH.read_text(encoding="utf-8")) if NEWS_PATH.exists() else {"items": [], "seen": []}
+    existing = {n["id"]: n for n in news.get("items", [])}
+    seen = set(news.get("seen", [])) | set(existing)
+
+    now = datetime.now(JST)
+    candidates: list[dict] = []
+    for feed in json.loads(FEEDS_PATH.read_text(encoding="utf-8")):
+        try:
+            parsed = parse_feed(http_get(feed["url"]), feed["source"])
+            print(f"[feed] {feed['source']}: {len(parsed)} items")
+        except Exception as e:  # 1つの取得元が失敗しても他は続ける
+            print(f"[feed] {feed['source']}: 取得失敗 {e}", file=sys.stderr)
+            continue
+        for it in parsed:
+            iid = item_id(it["url"])
+            if iid in seen:
+                continue
+            d = it["published_dt"]
+            if d and d < now - timedelta(days=LOOKBACK_DAYS):
+                seen.add(iid)
+                continue
+            it["id"] = iid
+            candidates.append(it)
+
+    candidates.sort(key=lambda x: x["published_dt"] or now, reverse=True)
+    print(f"[new] {len(candidates)} 件（今回の要約上限 {max_new} 件）")
+    if dry_run:
+        for c in candidates[:max_new]:
+            print(" -", c["source"], c["title"])
+        return 0
+
+    added = 0
+    for it in candidates[:max_new]:
+        body = page_text(it["url"])
+        try:
+            result = call_gemini(build_prompt(it, body, catalog), api_key, model)
+        except Exception as e:
+            print(f"[gemini] 失敗: {it['title']} {e}", file=sys.stderr)
+            continue  # seen に入れず、次回再試行する
+        seen.add(it["id"])
+        if not result.get("relevant"):
+            continue
+        tags = [t for t in result.get("tags", []) if t in valid_tags][:3]
+        existing[it["id"]] = {
+            "id": it["id"],
+            "source": it["source"],
+            "title": it["title"],
+            "url": it["url"],
+            "published": (it["published_dt"] or now).isoformat(),
+            "summary": [str(s)[:120] for s in result.get("summary", [])][:3],
+            "insight": str(result.get("insight", ""))[:300],
+            "tags": tags or ["gov"],
+        }
+        added += 1
+        time.sleep(1)
+
+    cutoff = (now - timedelta(days=KEEP_DAYS)).isoformat()
+    items = sorted((n for n in existing.values() if n["published"] >= cutoff), key=lambda n: n["published"], reverse=True)[:MAX_ITEMS_KEPT]
+    out = {"updated": now.isoformat(), "model": model, "items": items, "seen": sorted(seen)[-3000:]}
+    NEWS_PATH.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"[done] 追加 {added} 件 / 保持 {len(items)} 件")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
