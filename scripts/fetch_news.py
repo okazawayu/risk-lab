@@ -339,7 +339,7 @@ def call_gemini(prompt: str, api_key: str, model: str) -> dict:
             return json.loads(text)
         except urllib.error.HTTPError as e:
             if e.code in (429, 500, 503) and attempt < 2:
-                time.sleep(10 * (attempt + 1))
+                time.sleep(30 * (attempt + 1))
                 continue
             raise RuntimeError(f"Gemini API error {e.code}: {e.read()[:300]!r}") from e
     raise RuntimeError("Gemini API: retries exhausted")
@@ -420,7 +420,7 @@ def main() -> int:
             "tags": tags or ["gov"],
         }
         added += 1
-        time.sleep(1)
+        time.sleep(5)  # 無料枠のRPM上限（15回/分）を超えないよう間隔を空ける
 
     cutoff = (now - timedelta(days=KEEP_DAYS)).isoformat()
     items = sorted((n for n in existing.values() if n["published"] >= cutoff), key=lambda n: n["published"], reverse=True)[:MAX_ITEMS_KEPT]
