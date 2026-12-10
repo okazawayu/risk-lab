@@ -197,6 +197,11 @@ def parse_html_list(html_text: str, base_url: str, source: str, href_pattern: st
     return items
 
 
+def urljoin_(base: str, ref: str) -> str:
+    from urllib.parse import urljoin
+    return urljoin(base, ref)
+
+
 def fetch_source(feed: dict, debug: bool = False) -> list[dict]:
     url = feed["url"].replace("{year}", str(datetime.now(JST).year))
     raw = http_get(url)
@@ -211,6 +216,13 @@ def fetch_source(feed: dict, debug: bool = False) -> list[dict]:
                     break
             for ref in sorted(set(re.findall(r'(?:src|href)=["\']([^"\']+\.(?:js|json))', text) + re.findall(r'["\'](/[^"\']*(?:json|api)[^"\']*)["\']', text))):
                 print(f"    [debug] 参照: {ref}")
+                if ref.startswith("/") and ref.endswith(".js"):
+                    try:
+                        js = http_get(urljoin_(url, ref)).decode("utf-8", "ignore")
+                        for hit in sorted(set(re.findall(r'["\'`]([^"\'`\s]*(?:json|api|news)[^"\'`\s]*)["\'`]', js)))[:40]:
+                            print(f"    [debug]   JS内: {hit[:150]}")
+                    except Exception as e:
+                        print(f"    [debug]   JS取得失敗 {e}")
             anchors = ANCHOR_RE.findall(text)
             print(f"    [debug] {len(raw)} bytes, リンク {len(anchors)} 個")
             for href, inner in anchors[:40]:
