@@ -1,5 +1,5 @@
 /* 画面ファイルはキャッシュ優先、データはネットワーク優先（オフライン時はキャッシュ） */
-const CACHE = 'risklab-v1';
+const CACHE = 'risklab-v2';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icons/icon.svg'];
 
 self.addEventListener('install', e => {

@@ -4,6 +4,7 @@
   GEMINI_API_KEY  必須（GitHub Actions の Secrets に登録）
   GEMINI_MODEL    任意（既定: gemini-3.5-flash-lite）
   MAX_NEW_ITEMS   任意（1回の実行で要約する最大件数、既定: 20）
+  MAX_PER_SOURCE  任意（1回の実行で1つの取得元から要約する最大件数、既定: 5）
   DRY_RUN=1       Gemini を呼ばずにRSS取得だけ確認する
 """
 from __future__ import annotations
@@ -116,6 +117,30 @@ def page_text(url: str, limit: int = 4000) -> str:
     return strip_tags(text)[:limit]
 
 
+KINDS = {"policy", "threat", "vulnerability", "other"}
+
+
+def guess_kind(title: str) -> str:
+    """Gemini が kind を返さなかった場合の簡易判定。"""
+    if re.search(r"脆弱性|セキュリティ更新|Weekly Report|アップデート", title):
+        return "vulnerability"
+    return "other"
+
+
+def select_balanced(candidates: list[dict], now: datetime, max_total: int, max_per_source: int) -> list[dict]:
+    """取得元ごとに新しい順で最大 max_per_source 件ずつ、取得元を交互に選ぶ。"""
+    by_source: dict[str, list[dict]] = {}
+    for c in sorted(candidates, key=lambda x: x["published_dt"] or now, reverse=True):
+        by_source.setdefault(c["source"], []).append(c)
+    queues = [q[:max_per_source] for q in by_source.values()]
+    selected: list[dict] = []
+    while len(selected) < max_total and any(queues):
+        for q in queues:
+            if q and len(selected) < max_total:
+                selected.append(q.pop(0))
+    return selected
+
+
 def item_id(url: str) -> str:
     return hashlib.sha1(url.encode("utf-8")).hexdigest()[:16]
 
@@ -128,9 +153,16 @@ def build_prompt(item: dict, body: str, catalog: str) -> str:
 relevant: サイバーセキュリティ、ITガバナンス、IT-BCP・事業継続、インシデント対応、情報管理、関連する法令・規制・ガイドラインに関係する場合は true。
 採用募集、人事、会議の開催案内だけ、無関係な金融行政などは false。
 
+kind: 発表の種類を次から1つ選ぶ。
+- "policy": 法令・制度・ガイドライン・政策・行政処分・報告書・統計・調査結果
+- "threat": 攻撃キャンペーン・被害事例・脅威動向の注意喚起（特定製品の脆弱性ではないもの）
+- "vulnerability": 特定の製品・ソフトウェアの脆弱性情報やセキュリティ更新の案内（月例の更新プログラム、週報の脆弱性一覧を含む）
+- "other": 上記以外
+
 # 出力形式（relevant が false の場合は他の項目を空にする）
 {{
   "relevant": true,
+  "kind": "policy",
   "summary": ["要点1", "要点2", "要点3"],
   "insight": "どの業界のクライアントに、どの管理策・論点で影響するかを1〜2文で",
   "tags": ["関連する単元ID（下の一覧から最大3つ。該当なしなら領域ID gov/bcp/ir のいずれか）"]
@@ -183,6 +215,7 @@ def main() -> int:
     api_key = os.environ.get("GEMINI_API_KEY", "")
     model = os.environ.get("GEMINI_MODEL") or "gemini-3.5-flash-lite"
     max_new = int(os.environ.get("MAX_NEW_ITEMS") or 20)
+    max_per_source = int(os.environ.get("MAX_PER_SOURCE") or 5)
     dry_run = os.environ.get("DRY_RUN") == "1"
     if not api_key and not dry_run:
         print("GEMINI_API_KEY が設定されていません", file=sys.stderr)
@@ -194,6 +227,8 @@ def main() -> int:
 
     news = json.loads(NEWS_PATH.read_text(encoding="utf-8")) if NEWS_PATH.exists() else {"items": [], "seen": []}
     existing = {n["id"]: n for n in news.get("items", [])}
+    for n in existing.values():  # 種類のない古いデータを補完
+        n.setdefault("kind", guess_kind(n.get("title", "")))
     seen = set(news.get("seen", [])) | set(existing)
 
     now = datetime.now(JST)
@@ -216,15 +251,15 @@ def main() -> int:
             it["id"] = iid
             candidates.append(it)
 
-    candidates.sort(key=lambda x: x["published_dt"] or now, reverse=True)
-    print(f"[new] {len(candidates)} 件（今回の要約上限 {max_new} 件）")
+    selected = select_balanced(candidates, now, max_new, max_per_source)
+    print(f"[new] {len(candidates)} 件のうち {len(selected)} 件を要約（上限 合計{max_new}件・取得元ごと{max_per_source}件）")
     if dry_run:
-        for c in candidates[:max_new]:
+        for c in selected:
             print(" -", c["source"], c["title"])
         return 0
 
     added = 0
-    for it in candidates[:max_new]:
+    for it in selected:
         body = page_text(it["url"])
         try:
             result = call_gemini(build_prompt(it, body, catalog), api_key, model)
@@ -243,6 +278,7 @@ def main() -> int:
             "published": (it["published_dt"] or now).isoformat(),
             "summary": [str(s)[:120] for s in result.get("summary", [])][:3],
             "insight": str(result.get("insight", ""))[:300],
+            "kind": result.get("kind") if result.get("kind") in KINDS else guess_kind(it["title"]),
             "tags": tags or ["gov"],
         }
         added += 1

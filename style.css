@@ -72,6 +72,14 @@ main { padding: 14px 14px calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 2
 .news-item h3 { font-size: 15px; margin: 4px 0 6px; line-height: 1.5; }
 .news-item h3 a { color: var(--ink); text-decoration: none; }
 .news-item ul { margin: 6px 0; padding-left: 1.2em; font-size: 14px; }
+.kind { display: inline-block; font-size: 11px; font-weight: 700; padding: 0 7px; border-radius: 5px; margin-right: 6px; color: #fff; }
+.kind.policy { background: var(--gov); } .kind.threat { background: var(--ir); } .kind.vulnerability { background: #6b7280; }
+.vuln-box summary { cursor: pointer; list-style: none; }
+.vuln-box summary::before { content: '▸ '; color: var(--sub); }
+.vuln-box[open] summary::before { content: '▾ '; }
+.vuln-box ul { padding-left: 1.1em; margin: 10px 0 0; }
+.vuln-box li { font-size: 14px; margin-bottom: 10px; }
+.vuln-box a { color: var(--ink); }
 .insight { background: color-mix(in srgb, var(--accent) 8%, transparent); border-left: 3px solid var(--accent); padding: 8px 10px; border-radius: 6px; font-size: 13px; margin-top: 8px; }
 
 .domain-head { display: flex; align-items: baseline; justify-content: space-between; margin: 20px 4px 8px; }

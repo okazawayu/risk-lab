@@ -47,6 +47,10 @@ function tagHtml(tag) {
   if (d) return `<button class="tag ${d.id}" data-domain="${d.id}">${esc(d.name)}</button>`;
   return '';
 }
+const KIND_LABEL = { policy: '制度・政策', threat: '脅威動向', vulnerability: '脆弱性', other: '' };
+function guessKind(title) {
+  return /脆弱性|セキュリティ更新|Weekly Report|アップデート/.test(title || '') ? 'vulnerability' : 'other';
+}
 function safeUrl(u) { return /^https?:\/\//.test(u || '') ? u : ''; }
 
 /* ---------- データの読み込み ---------- */
@@ -70,19 +74,33 @@ function renderNews() {
   if (state.newsFilter !== 'all') {
     items = items.filter(n => (n.tags || []).some(t => t === state.newsFilter || (unitById(t) || {}).domain === state.newsFilter));
   }
-  const list = items.slice(0, 60).map(n => `
+  const isVuln = n => (n.kind || guessKind(n.title)) === 'vulnerability';
+  const main = items.filter(n => !isVuln(n)).slice(0, 60);
+  const vulns = items.filter(isVuln).slice(0, 60);
+  const card = n => `
     <article class="card news-item">
-      <div class="muted">${esc(n.source)}・${fmtDate(n.published)}</div>
+      <div class="muted">${KIND_LABEL[n.kind || guessKind(n.title)] ? `<span class="kind ${esc(n.kind || guessKind(n.title))}">${KIND_LABEL[n.kind || guessKind(n.title)]}</span>` : ''}${esc(n.source)}・${fmtDate(n.published)}</div>
       <h3><a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">${esc(n.title)}</a></h3>
       ${(n.summary || []).length ? `<ul>${n.summary.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
       ${n.insight ? `<div class="insight"><b>コンサルとしての論点：</b>${esc(n.insight)}</div>` : ''}
       <div style="margin-top:8px">${(n.tags || []).map(tagHtml).join('')}</div>
-    </article>`).join('');
+    </article>`;
+  const vulnRow = n => `
+    <li><a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">${esc(n.title)}</a>
+      <span class="muted">${esc(n.source)}・${fmtDate(n.published)}</span>
+      ${(n.summary || [])[0] ? `<div class="muted">${esc(n.summary[0])}</div>` : ''}</li>`;
+  const list = (main.map(card).join('') || '<div class="empty">制度・政策・脅威動向の発表はまだありません。</div>')
+    + (vulns.length ? `
+    <details class="card vuln-box">
+      <summary><b>製品の脆弱性・更新情報</b> <span class="muted">${vulns.length}件</span></summary>
+      <ul>${vulns.map(vulnRow).join('')}</ul>
+    </details>` : '');
+  const hasAny = items.length > 0;
 
   $view.innerHTML = `
     <div class="chips">${filters.map(f => `<button class="chip ${state.newsFilter === f.id ? 'on' : ''}" data-filter="${f.id}">${esc(f.name)}</button>`).join('')}</div>
     <div class="muted" style="margin:0 4px 10px">最終更新：${state.newsUpdated ? fmtDate(state.newsUpdated) : 'まだ取得していません'}（公的機関の発表をAIで要約。正確な内容は必ずリンク先で確認）</div>
-    ${list || '<div class="empty">該当する動向はまだありません。<br>GitHub Actionsの初回実行後に表示されます。</div>'}`;
+    ${hasAny ? list : '<div class="empty">該当する動向はまだありません。<br>GitHub Actionsの初回実行後に表示されます。</div>'}`;
 }
 
 /* ---------- 画面：知識マップ ---------- */
