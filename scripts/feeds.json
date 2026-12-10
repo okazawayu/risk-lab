@@ -25,9 +25,8 @@
   },
   {
     "source": "国家サイバー統括室",
-    "type": "html",
-    "url": "https://www.cyber.go.jp/news/list",
-    "href_pattern": "cyber\\.go\\.jp/"
+    "type": "csv",
+    "url": "https://www.cyber.go.jp/csv/{year}.csv"
   },
   {
     "source": "NIST",

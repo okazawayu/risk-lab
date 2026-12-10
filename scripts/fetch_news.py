@@ -202,9 +202,34 @@ def urljoin_(base: str, ref: str) -> str:
     return urljoin(base, ref)
 
 
+def parse_csv_list(raw: bytes, base_url: str, source: str, debug: bool = False) -> list[dict]:
+    """列の構成が不明なCSVから、日付・URL・タイトル（最も長い文字列）を推定して読む。"""
+    import csv
+    import io
+    import unicodedata
+    text = unicodedata.normalize("NFKC", decode_html(raw).lstrip("\ufeff"))
+    rows = list(csv.reader(io.StringIO(text)))
+    if debug:
+        for r in rows[:3]:
+            print(f"    [debug] CSV行: {r}")
+    items = []
+    for r in rows:
+        cells = [c.strip() for c in r if c and c.strip()]
+        d = next((find_date(c) for c in cells if find_date(c)), None)
+        link = next((c for c in cells if re.match(r"^(https?://|/)\S+$", c)), None)
+        texts = [c for c in cells if c != link and not find_date(c) and not re.match(r"^\S+\.(html?|pdf)$", c)]
+        if not (d and link and texts):
+            continue
+        items.append({"source": source, "title": strip_tags(max(texts, key=len))[:200],
+                      "url": urljoin_(base_url, link), "published_dt": d, "description": ""})
+    return items
+
+
 def fetch_source(feed: dict, debug: bool = False) -> list[dict]:
     url = feed["url"].replace("{year}", str(datetime.now(JST).year))
     raw = http_get(url)
+    if feed.get("type") == "csv":
+        return parse_csv_list(raw, url, feed["source"], debug)
     if feed.get("type") == "html":
         text = decode_html(raw)
         items = parse_html_list(text, url, feed["source"], feed.get("href_pattern"), feed.get("date_position", "before"))
@@ -216,14 +241,6 @@ def fetch_source(feed: dict, debug: bool = False) -> list[dict]:
                     break
             for ref in sorted(set(re.findall(r'(?:src|href)=["\']([^"\']+\.(?:js|json))', text) + re.findall(r'["\'](/[^"\']*(?:json|api)[^"\']*)["\']', text))):
                 print(f"    [debug] 参照: {ref}")
-                if ref.startswith("/") and ref.endswith(".js"):
-                    try:
-                        js = http_get(urljoin_(url, ref)).decode("utf-8", "ignore")
-                        for kw in ("newsList", "fetch(", "ajax", "XMLHttpRequest", ".json", ".xml", ".csv"):
-                            for mm in list(re.finditer(re.escape(kw), js))[:3]:
-                                print(f"    [debug]   JS[{kw}]: {js[max(0, mm.start() - 160):mm.end() + 160]!r}")
-                    except Exception as e:
-                        print(f"    [debug]   JS取得失敗 {e}")
             anchors = ANCHOR_RE.findall(text)
             print(f"    [debug] {len(raw)} bytes, リンク {len(anchors)} 個")
             for href, inner in anchors[:40]:
