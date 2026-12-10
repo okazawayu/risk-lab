@@ -201,7 +201,12 @@ def fetch_source(feed: dict, debug: bool = False) -> list[dict]:
     if feed.get("type") == "html":
         text = decode_html(raw)
         items = parse_html_list(text, url, feed["source"], feed.get("href_pattern"))
-        if debug and not items:
+        if debug and len(items) < 3:
+            pat = re.compile(feed["href_pattern"]) if feed.get("href_pattern") else None
+            for m in ANCHOR_RE.finditer(text):
+                if pat and pat.search(m.group(1)) or (pat and pat.search(url.split("/")[2] + m.group(1))):
+                    print("    [debug] 周辺HTML:", re.sub(r"\s+", " ", text[max(0, m.start() - 500):m.end() + 300])[:900])
+                    break
             anchors = ANCHOR_RE.findall(text)
             print(f"    [debug] {len(raw)} bytes, リンク {len(anchors)} 個")
             for href, inner in anchors[:40]:
