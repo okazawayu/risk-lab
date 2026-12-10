@@ -2,7 +2,7 @@ name: Update news and deploy
 
 on:
   schedule:
-    - cron: "0 21 * * *"   # 毎日 6:00 JST
+    - cron: "0 21 * * 0,2,4"   # 月・水・金の 6:00 JST
   workflow_dispatch:
     inputs:
       dry_run:
