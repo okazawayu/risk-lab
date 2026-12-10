@@ -2,5 +2,11 @@
   { "source": "JPCERT/CC", "url": "https://www.jpcert.or.jp/rss/jpcert.rdf" },
   { "source": "IPA", "url": "https://www.ipa.go.jp/security/rss/alert.rdf" },
   { "source": "金融庁", "url": "https://www.fsa.go.jp/fsaNewsListAll_rss2.xml" },
-  { "source": "経済産業省", "url": "https://www.meti.go.jp/ml_index_release_atom.xml" }
+  { "source": "経済産業省", "url": "https://www.meti.go.jp/ml_index_release_atom.xml" },
+  { "source": "個人情報保護委員会", "type": "html", "url": "https://www.ppc.go.jp/news/press/{year}/", "href_pattern": "ppc\\.go\\.jp/(news|personalinfo|enforcement|files|mynumber)" },
+  { "source": "国家サイバー統括室", "type": "html", "url": "https://www.cyber.go.jp/", "href_pattern": "cyber\\.go\\.jp/" },
+  { "source": "NIST", "url": "https://csrc.nist.gov/CSRC/media/feeds/pubs/drafts-open-for-comment.xml" },
+  { "source": "NIST CSRC", "type": "html", "url": "https://csrc.nist.gov/news", "href_pattern": "csrc\\.nist\\.gov/[Nn]ews/20\\d\\d/" },
+  { "source": "CISA", "url": "https://www.cisa.gov/news.xml" },
+  { "source": "ENISA", "type": "html", "url": "https://www.enisa.europa.eu/news", "href_pattern": "enisa\\.europa\\.eu/news/." }
 ]

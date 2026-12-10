@@ -99,22 +99,92 @@ def parse_feed(xml_bytes: bytes, source: str) -> list[dict]:
     return items
 
 
+def decode_html(raw: bytes) -> str:
+    m = re.search(rb'charset=["\']?([A-Za-z0-9_\-]+)', raw[:2000])
+    encs = ([m.group(1).decode("ascii", "ignore")] if m else []) + ["utf-8", "shift_jis", "euc_jp"]
+    for enc in encs:
+        try:
+            return raw.decode(enc)
+        except (UnicodeDecodeError, LookupError):
+            continue
+    return raw.decode("utf-8", errors="ignore")
+
+
 def page_text(url: str, limit: int = 4000) -> str:
     """記事本文の先頭部分を取得する（失敗しても処理は続ける）。"""
+    if url.lower().endswith(".pdf"):
+        return ""
     try:
-        raw = http_get(url, timeout=20)
+        text = decode_html(http_get(url, timeout=20))
     except Exception:
         return ""
-    for enc in ("utf-8", "shift_jis", "euc_jp"):
-        try:
-            text = raw.decode(enc)
-            break
-        except UnicodeDecodeError:
-            continue
-    else:
-        text = raw.decode("utf-8", errors="ignore")
     text = re.sub(r"(?is)<(script|style|nav|header|footer)[^>]*>.*?</\1>", " ", text)
     return strip_tags(text)[:limit]
+
+
+# ---------- RSSのないサイト：新着一覧ページから「日付つきのリンク」を読み取る ----------
+MONTHS = {m: i for i, m in enumerate(
+    ["january", "february", "march", "april", "may", "june", "july", "august",
+     "september", "october", "november", "december"], start=1)}
+DATE_PATTERNS = [
+    (re.compile(r"令和\s*(\d{1,2}|元)\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日"),
+     lambda m: (2018 + (1 if m[1] == "元" else int(m[1])), int(m[2]), int(m[3]))),
+    (re.compile(r"(20\d{2})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日"), lambda m: (int(m[1]), int(m[2]), int(m[3]))),
+    (re.compile(r"(20\d{2})[./-](\d{1,2})[./-](\d{1,2})"), lambda m: (int(m[1]), int(m[2]), int(m[3]))),
+    (re.compile(r"\b([A-Z][a-z]+)\s+(\d{1,2}),\s*(20\d{2})"),
+     lambda m: (int(m[3]), MONTHS.get(m[1].lower(), 0), int(m[2]))),
+    (re.compile(r"\b(\d{1,2})\s+([A-Z][a-z]+)\s+(20\d{2})"),
+     lambda m: (int(m[3]), MONTHS.get(m[2].lower(), 0), int(m[1]))),
+]
+ANCHOR_RE = re.compile(r'(?is)<a\b[^>]*href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>')
+
+
+def find_date(text: str) -> datetime | None:
+    for pat, conv in DATE_PATTERNS:
+        for m in pat.finditer(text):
+            try:
+                y, mo, d = conv(m)
+                return datetime(y, mo, d, 12, 0, tzinfo=JST)
+            except (ValueError, TypeError):
+                continue
+    return None
+
+
+def parse_html_list(html_text: str, base_url: str, source: str, href_pattern: str | None) -> list[dict]:
+    """リンクの直前（同じ行・項目内）にある日付を、そのリンクの公開日とみなす。"""
+    import unicodedata
+    from urllib.parse import urljoin
+
+    body = re.sub(r"(?is)<(script|style|header|footer|nav)[^>]*>.*?</\1>", " ", html_text)
+    body = unicodedata.normalize("NFKC", body)
+    pat = re.compile(href_pattern) if href_pattern else None
+    items, seen_urls, last_end = [], set(), 0
+    for m in ANCHOR_RE.finditer(body):
+        href, inner = m.group(1).strip(), strip_tags(m.group(2))
+        url = urljoin(base_url, href)
+        if len(inner) < 8 or url in seen_urls or not url.startswith("http"):
+            last_end = m.end()
+            continue
+        if pat and not pat.search(url):
+            last_end = m.end()
+            continue
+        # 直前のリンクの終わりから、このリンクの直後150文字までを「同じ項目」とみなす
+        window = strip_tags(body[max(last_end, m.start() - 400):m.start()] + " " + inner + " " + body[m.end():m.end() + 150])
+        last_end = m.end()
+        d = find_date(window)
+        if not d:
+            continue
+        seen_urls.add(url)
+        items.append({"source": source, "title": inner[:200], "url": url, "published_dt": d, "description": ""})
+    return items
+
+
+def fetch_source(feed: dict) -> list[dict]:
+    url = feed["url"].replace("{year}", str(datetime.now(JST).year))
+    raw = http_get(url)
+    if feed.get("type") == "html":
+        return parse_html_list(decode_html(raw), url, feed["source"], feed.get("href_pattern"))
+    return parse_feed(raw, feed["source"])
 
 
 KINDS = {"policy", "threat", "vulnerability", "other"}
@@ -163,6 +233,7 @@ kind: 発表の種類を次から1つ選ぶ。
 {{
   "relevant": true,
   "kind": "policy",
+  "title_ja": "タイトルが日本語でない場合のみ日本語訳。日本語なら空文字",
   "summary": ["要点1", "要点2", "要点3"],
   "insight": "どの業界のクライアントに、どの管理策・論点で影響するかを1〜2文で",
   "tags": ["関連する単元ID（下の一覧から最大3つ。該当なしなら領域ID gov/bcp/ir のいずれか）"]
@@ -235,10 +306,14 @@ def main() -> int:
     candidates: list[dict] = []
     for feed in json.loads(FEEDS_PATH.read_text(encoding="utf-8")):
         try:
-            parsed = parse_feed(http_get(feed["url"]), feed["source"])
+            parsed = fetch_source(feed)
             print(f"[feed] {feed['source']}: {len(parsed)} items")
+            if dry_run:
+                for it in sorted(parsed, key=lambda x: x["published_dt"] or now, reverse=True)[:5]:
+                    d = it["published_dt"].date().isoformat() if it["published_dt"] else "日付なし"
+                    print(f"    {d} {it['title'][:60]} <{it['url']}>")
         except Exception as e:  # 1つの取得元が失敗しても他は続ける
-            print(f"[feed] {feed['source']}: 取得失敗 {e}", file=sys.stderr)
+            print(f"[feed] {feed['source']}: 取得失敗 {e}")
             continue
         for it in parsed:
             iid = item_id(it["url"])
@@ -274,6 +349,7 @@ def main() -> int:
             "id": it["id"],
             "source": it["source"],
             "title": it["title"],
+            "title_ja": str(result.get("title_ja") or "")[:200],
             "url": it["url"],
             "published": (it["published_dt"] or now).isoformat(),
             "summary": [str(s)[:120] for s in result.get("summary", [])][:3],

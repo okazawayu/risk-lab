@@ -80,13 +80,14 @@ function renderNews() {
   const card = n => `
     <article class="card news-item">
       <div class="muted">${KIND_LABEL[n.kind || guessKind(n.title)] ? `<span class="kind ${esc(n.kind || guessKind(n.title))}">${KIND_LABEL[n.kind || guessKind(n.title)]}</span>` : ''}${esc(n.source)}・${fmtDate(n.published)}</div>
-      <h3><a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">${esc(n.title)}</a></h3>
+      <h3><a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">${esc(n.title_ja || n.title)}</a></h3>
+      ${n.title_ja ? `<div class="muted">${esc(n.title)}</div>` : ''}
       ${(n.summary || []).length ? `<ul>${n.summary.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
       ${n.insight ? `<div class="insight"><b>コンサルとしての論点：</b>${esc(n.insight)}</div>` : ''}
       <div style="margin-top:8px">${(n.tags || []).map(tagHtml).join('')}</div>
     </article>`;
   const vulnRow = n => `
-    <li><a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">${esc(n.title)}</a>
+    <li><a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">${esc(n.title_ja || n.title)}</a>
       <span class="muted">${esc(n.source)}・${fmtDate(n.published)}</span>
       ${(n.summary || [])[0] ? `<div class="muted">${esc(n.summary[0])}</div>` : ''}</li>`;
   const list = (main.map(card).join('') || '<div class="empty">制度・政策・脅威動向の発表はまだありません。</div>')

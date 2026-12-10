@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "0 21 * * *"   # 毎日 6:00 JST
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "取得だけを試す（要約・保存・公開をしない）"
+        type: boolean
+        default: false
   push:
     branches: [main]
 
@@ -29,8 +34,10 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
         run: python scripts/fetch_news.py
       - name: Commit news.json
+        if: ${{ !inputs.dry_run }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -40,7 +47,7 @@ jobs:
 
   deploy:
     needs: update
-    if: always() && (needs.update.result == 'success' || needs.update.result == 'skipped')
+    if: always() && !inputs.dry_run && (needs.update.result == 'success' || needs.update.result == 'skipped')
     runs-on: ubuntu-latest
     environment:
       name: github-pages
