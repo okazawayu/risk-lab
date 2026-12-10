@@ -37,7 +37,8 @@
     "source": "NIST CSRC",
     "type": "html",
     "url": "https://csrc.nist.gov/news",
-    "href_pattern": "csrc\\.nist\\.gov/[Nn]ews/20\\d\\d/"
+    "href_pattern": "csrc\\.nist\\.gov/[Nn]ews/20\\d\\d/",
+    "date_position": "after"
   },
   {
     "source": "CISA",

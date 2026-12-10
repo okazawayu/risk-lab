@@ -160,7 +160,7 @@ def find_date(text: str) -> datetime | None:
     return dates[0][1] if dates else None
 
 
-def parse_html_list(html_text: str, base_url: str, source: str, href_pattern: str | None) -> list[dict]:
+def parse_html_list(html_text: str, base_url: str, source: str, href_pattern: str | None, date_position: str = "before") -> list[dict]:
     """リンクの直前（同じ行・項目内）にある日付を、そのリンクの公開日とみなす。"""
     import unicodedata
     from urllib.parse import urljoin
@@ -182,10 +182,12 @@ def parse_html_list(html_text: str, base_url: str, source: str, href_pattern: st
         # 優先2：直前のリンクの終わりからこのリンクまでの間で、最もリンクに近い日付
         # 優先3：リンクの直後150文字以内で最初の日付
         before = strip_tags(body[max(last_end, m.start() - 400):m.start()])
-        after = strip_tags(body[m.end():m.end() + 150])
+        after = strip_tags(body[m.end():m.end() + (500 if date_position == "after" else 150)])
         last_end = m.end()
         d = find_date(inner)
-        if not d:
+        if not d and date_position == "after":
+            d = find_date(after)
+        elif not d:
             b = find_dates(before)
             d = b[-1][1] if b else find_date(after)
         if not d:
@@ -200,13 +202,15 @@ def fetch_source(feed: dict, debug: bool = False) -> list[dict]:
     raw = http_get(url)
     if feed.get("type") == "html":
         text = decode_html(raw)
-        items = parse_html_list(text, url, feed["source"], feed.get("href_pattern"))
+        items = parse_html_list(text, url, feed["source"], feed.get("href_pattern"), feed.get("date_position", "before"))
         if debug and len(items) < 3:
             pat = re.compile(feed["href_pattern"]) if feed.get("href_pattern") else None
             for m in ANCHOR_RE.finditer(text):
                 if pat and pat.search(m.group(1)) or (pat and pat.search(url.split("/")[2] + m.group(1))):
                     print("    [debug] 周辺HTML:", re.sub(r"\s+", " ", text[max(0, m.start() - 500):m.end() + 300])[:900])
                     break
+            for ref in sorted(set(re.findall(r'(?:src|href)=["\']([^"\']+\.(?:js|json))', text) + re.findall(r'["\'](/[^"\']*(?:json|api)[^"\']*)["\']', text))):
+                print(f"    [debug] 参照: {ref}")
             anchors = ANCHOR_RE.findall(text)
             print(f"    [debug] {len(raw)} bytes, リンク {len(anchors)} 個")
             for href, inner in anchors[:40]:
