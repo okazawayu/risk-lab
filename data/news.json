@@ -1,7 +1,26 @@
 {
- "updated": "2026-12-10T11:20:16.855578+09:00",
+ "updated": "2026-12-11T19:45:53.151198+09:00",
  "model": "gemini-3.5-flash-lite",
  "items": [
+  {
+   "id": "1158ef341269dc4e",
+   "source": "JPCERT/CC",
+   "title": "注意喚起: .NET Frameworkにおけるリモートコード実行が可能な脆弱性（CVE-2026-142748）に関する注意喚起 (更新)",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/at/2026/at260039.html",
+   "published": "2026-12-11T13:30:00+09:00",
+   "summary": [
+    ".NET Frameworkにおけるリモートコード実行の脆弱性（CVE-2026-142748）が悪用されています。",
+    "IIS上でASP.NETを使用する環境に影響する別の脆弱性（CVE-2026-105519）も公表されました。",
+    "対象製品を利用している場合は、速やかなセキュリティ更新プログラムの適用と侵害調査が推奨されます。"
+   ],
+   "insight": ".NET FrameworkやIISを利用するシステムを保有するすべての企業・組織に対し、迅速な脆弱性修正パッチの適用と、ログ確認等の侵害調査実施という管理策が強く求められます。",
+   "kind": "vulnerability",
+   "tags": [
+    "ir-01",
+    "ir-03"
+   ]
+  },
   {
    "id": "396d29eb167b623a",
    "source": "JPCERT/CC",
@@ -493,33 +512,262 @@
    "tags": [
     "ir-01"
    ]
+  },
+  {
+   "id": "a45caf1261912674",
+   "source": "IPA",
+   "title": "VMware製品の脆弱性対策について(CVE-2026-123890)",
+   "title_ja": "",
+   "url": "https://www.ipa.go.jp/security/security-alert/2026/alert20261124.html",
+   "published": "2026-11-24T00:00:00+09:00",
+   "summary": [
+    "VMware vCenter Serverに認証回避の脆弱性が確認された。",
+    "悪用されるとネットワーク経由で不正アクセスされるおそれがある。",
+    "開発者が提供する修正プログラムを適用する必要がある。"
+   ],
+   "insight": "仮想基盤としてVMware製品を利用する全業種のクライアントに対し、早期の修正プログラム適用による脆弱性対策を促す論点となる。",
+   "kind": "vulnerability",
+   "tags": [
+    "ir-01",
+    "gov-08"
+   ]
+  },
+  {
+   "id": "31b8b3e9ba1b5f37",
+   "source": "JPCERT/CC",
+   "title": "注意喚起: PHPにおける複数の脆弱性（CVE-2026-109618、CVE-2026-109619）に関する注意喚起 (更新)",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/at/2026/at260033.html",
+   "published": "2026-11-20T13:40:00+09:00",
+   "summary": [
+    "PHPにリモートコード実行などの複数の脆弱性が確認された。",
+    "脆弱性を悪用した攻撃活動や実証コードの公開が報告されている。",
+    "開発者が公開した修正済みバージョンへの更新や緩和策の適用が推奨される。"
+   ],
+   "insight": "Webアプリケーションやサーバを運用するすべての企業において、PHPの脆弱性修正パッチの適用とバージョン管理が急務となる。",
+   "kind": "vulnerability",
+   "tags": [
+    "ir-03"
+   ]
+  },
+  {
+   "id": "54fc16f639eea662",
+   "source": "IPA",
+   "title": "PHPの脆弱性対策について（2026年11月）",
+   "title_ja": "",
+   "url": "https://www.ipa.go.jp/security/security-alert/2026/alert20261120.html",
+   "published": "2026-11-20T00:00:00+09:00",
+   "summary": [
+    "PHPに任意のコード実行やリクエストスマグリングにつながる複数の脆弱性が判明した。",
+    "The PHP Groupが脆弱性を修正したPHP 8.2.36、8.3.37、8.4.28、8.5.13を公開した。",
+    "ウェブサイト運営者や開発者は、利用環境への影響を確認し、最新版へのアップデート等の対策を実施する必要がある。"
+   ],
+   "insight": "PHPを利用するWebアプリケーションを開発・運用するクライアント企業に対して、迅速なバージョンアップや脆弱性の影響範囲の調査を促す管理策として影響します。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov-08"
+   ]
+  },
+  {
+   "id": "2c3d85427dbd1f21",
+   "source": "NIST CSRC",
+   "title": "TLS | NIST Will Revise SP 800-52 Rev. 2",
+   "title_ja": "NISTがSP 800-52 Rev.2（TLSガイドライン）の改訂を予定",
+   "url": "https://csrc.nist.gov/News/2026/nist-will-revise-tls-guidelines",
+   "published": "2026-11-19T12:00:00+09:00",
+   "summary": [
+    "NISTはパブリックコメントの結果を受け、SP 800-52 Rev.2の改訂を決定した。",
+    "新版ではTLS 1.2のサポート要件を引き下げ、TLS 1.0および1.1を原則不許可とする方針である。",
+    "TLS 1.3との整合化や、ポスト量子暗号のサポート、安全性の低い暗号スイートの廃止などが盛り込まれる予定である。"
+   ],
+   "insight": "全ての業種のクライアントにおいて、システム構築や外部接続で利用するTLSのバージョンおよび暗号スイートの選定・移行計画に影響を与える。",
+   "kind": "policy",
+   "tags": [
+    "gov-09",
+    "bcp-06"
+   ]
+  },
+  {
+   "id": "47fae8f8ef0327ca",
+   "source": "NIST",
+   "title": "SP 1800-42, Digital Identities – Mobile Driver’s License (mDL)2nd Public Draft",
+   "title_ja": "NIST SP 1800-42「デジタルアイデンティティ：モバイル運転免許証（mDL）」第2版パブリックドラフト",
+   "url": "https://csrc.nist.gov/pubs/sp/1800/42/2pd",
+   "published": "2026-11-19T00:00:00-05:00",
+   "summary": [
+    "NISTはモバイル運転免許証（mDL）利用に関するガイドラインを更新した。",
+    "文書を2分冊とし、一般向けオンライン利用と金融機関向けの要件を定義している。",
+    "認証の失効や同一端末での実装など、新たな技術的ガイダンスを追加した。"
+   ],
+   "insight": "金融機関や官公庁などのクライアントに対し、デジタルIDを活用した本人確認や詐欺対策、ゼロトラストにおけるアイデンティティ管理の設計において影響を与える。",
+   "kind": "policy",
+   "tags": [
+    "gov-08",
+    "gov-09"
+   ]
+  },
+  {
+   "id": "e9d59ade3e89fced",
+   "source": "個人情報保護委員会",
+   "title": "「運転免許証等の顔写真付きの公的身分証明書の画像の消去について(注意喚起)」の公表(令和8年11月18日)",
+   "title_ja": "",
+   "url": "https://www.ppc.go.jp/news/press/2026/261118_houdou",
+   "published": "2026-11-18T12:00:00+09:00",
+   "summary": [
+    "個人情報保護委員会が顔写真付き公的身分証明書の画像消去に関する注意喚起を公表した。",
+    "運転免許証等の画像データの適切な管理と消去の徹底を求めている。"
+   ],
+   "insight": "本人確認業務において顔写真付き身分証明書を取り扱う全業界のクライアントに対し、個人情報保護法に基づく適切なデータ管理と不要となった画像の確実な消去の徹底という管理策で影響します。",
+   "kind": "policy",
+   "tags": [
+    "ir-04",
+    "gov-05"
+   ]
+  },
+  {
+   "id": "8de573ba4a221a4a",
+   "source": "ENISA",
+   "title": "ENISA reveals the State of Cybersecurity in the Union",
+   "title_ja": "ENISAが欧州連合におけるサイバーセキュリティの現状に関する報告書を発表",
+   "url": "https://www.enisa.europa.eu/news/enisa-reveals-the-state-of-cybersecurity-in-the-union",
+   "published": "2026-11-10T12:00:00+09:00",
+   "summary": [
+    "ENISAが欧州全体のサイバーセキュリティ現状に関する2026年版報告書を公開した。",
+    "EU全体のサイバーセキュリティ指数平均は71.53点で、加盟国は成熟した姿勢に近づいている。",
+    "サプライチェーン管理や政策実装で進展が見られる一方、CSIRTの成熟度や教育面で課題が残る。"
+   ],
+   "insight": "EU圏内で事業を展開するグローバル企業のコンサルタントに対し、サプライチェーンリスク管理やNIS2指令等の規制対応におけるガバナンス強化の論点として影響する。",
+   "kind": "policy",
+   "tags": [
+    "gov-07",
+    "gov-08",
+    "bcp-09"
+   ]
+  },
+  {
+   "id": "55f05ecac18ff77c",
+   "source": "CISA",
+   "title": "CISA Announces Enhanced Reporting Form for Cyber Incidents",
+   "title_ja": "CISA、サイバーインシデント向けに拡張された報告フォームを発表",
+   "url": "https://www.cisa.gov/news-events/news/cisa-announces-enhanced-reporting-form-cyber-incidents",
+   "published": "2026-11-09T12:00:00+00:00",
+   "summary": [
+    "CISAはインシデント報告用ポータルに新しいWeb質問票を公開した。",
+    "新フォームはインシデントの評価や脅威動向の特定能力を高める。",
+    "マルウェアやソーシャルエンジニアリング等の詳細な情報収集が可能。"
+   ],
+   "insight": "米国に拠点やサプライチェーンを持つクライアントに対し、インシデント発生時の当局への報告要件や情報粒度の変更に関する管理策で影響する。",
+   "kind": "policy",
+   "tags": [
+    "ir-04",
+    "ir-09",
+    "gov-08"
+   ]
+  },
+  {
+   "id": "710fd8a43d408aaf",
+   "source": "NIST",
+   "title": "SP 2400-102 E2026, Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and MitigationsInitial Public Draft",
+   "title_ja": "NIST SP 2400-102 E2026 敵対的機械学習：攻撃と緩和策のタクソノミーと用語（初期公的ドラフト）",
+   "url": "https://csrc.nist.gov/pubs/sp/2400-102/e2026/ipd",
+   "published": "2026-11-09T00:00:00-05:00",
+   "summary": [
+    "敵対的機械学習（AML）の攻撃と緩和策に関するタクソノミーと用語を定義",
+    "エージェンティックAIシステムに対する攻撃と対応する緩和策に焦点を当てている",
+    "2026年12月18日までパブリックコメントを募集している"
+   ],
+   "insight": "AI・機械学習システムを導入・開発する全業界のクライアントに対し、AIセキュリティのリスク管理や評価体制の整備における管理策・共通言語の検討に影響を与えます。",
+   "kind": "policy",
+   "tags": [
+    "gov-05",
+    "gov-09"
+   ]
+  },
+  {
+   "id": "094134bd1ccd40b7",
+   "source": "CISA",
+   "title": "CISA, FBI, HHS, USDA, and DOT Urge Critical Infrastructure To Strengthen Industrial Refrigeration and Cold Chain Monitoring Systems Cybersecurity",
+   "title_ja": "CISA、FBI、HHS、USDA、DOTが重要インフラに対し工業用冷凍・コールドチェーン監視システムのサイバーセキュリティ強化を要請",
+   "url": "https://www.cisa.gov/news-events/news/cisa-fbi-hhs-usda-and-dot-urge-critical-infrastructure-strengthen-industrial-refrigeration-and-cold",
+   "published": "2026-11-05T12:00:00+00:00",
+   "summary": [
+    "当局が工業用冷凍・温度管理システムを標的とする継続的なサイバー脅威について警告した",
+    "インターネット公開や未修正の脆弱性が悪用され、温度変更や火災等の物理的被害の恐れがある",
+    "制御システムのインターネットからの切断やパスワード強化等の対策が推奨されている"
+   ],
+   "insight": "製造業や食品・医療などのサプライチェーンを持つクライアントに対し、OT/IoT機器の露出管理とサプライチェーンリスク管理の観点から影響を与える。",
+   "kind": "threat",
+   "tags": [
+    "gov-08",
+    "bcp-06"
+   ]
+  },
+  {
+   "id": "d953d813c0514acd",
+   "source": "ENISA",
+   "title": "Joint statement on cyber incidents in refrigeration systems across the EU",
+   "title_ja": "EU全域の冷蔵システムにおけるサイバーインシデントに関する共同声明",
+   "url": "https://www.enisa.europa.eu/news/joint-statement-on-cyber-incidents-in-refrigeration-systems-across-the-eu",
+   "published": "2026-11-04T12:00:00+09:00",
+   "summary": [
+    "EU加盟国で商業用冷蔵システムなどがサイバーインシデントの影響を受けている。",
+    "欧州委員会やENISA等は関係機関と連携し情報の共有と状況監視を行っている。",
+    "組織に対し影響を軽減するための即時対応と注意喚起が発令されている。"
+   ],
+   "insight": "製造・小売業などのサプライチェーンやインフラを営むクライアントに対し、OT/IoT機器のセキュリティリスク管理とインシデント対応体制の見直しに関する論点で影響を与えます。",
+   "kind": "threat",
+   "tags": [
+    "ir-01",
+    "bcp-06",
+    "ir-03"
+   ]
   }
  ],
  "seen": [
   "0831e2b4e0d9266c",
+  "094134bd1ccd40b7",
+  "1158ef341269dc4e",
   "1e3d629ad42bc041",
   "2088530cea2577b2",
   "27535e6d1d1baf41",
   "2a818c803f1094a3",
+  "2c3d85427dbd1f21",
   "2ee76177a2b2e4df",
+  "31b8b3e9ba1b5f37",
   "396d29eb167b623a",
+  "47fae8f8ef0327ca",
   "50f395e5e66b2649",
   "51b668910897693d",
+  "54fc16f639eea662",
+  "55f05ecac18ff77c",
   "55f107a07a6ca499",
   "5d201a890fa335c4",
   "614d0a39370818cc",
   "6cfc350dd4733d83",
   "70158a907b2222ff",
+  "710fd8a43d408aaf",
   "76677ced4fda7fa6",
   "7d62418b6940b5a3",
+  "8067e85b80631a8f",
   "83b658a43e679124",
   "8691bcac373855ea",
+  "8de573ba4a221a4a",
   "a12b72af3528db74",
+  "a45caf1261912674",
   "a8247682821ad9c1",
   "ab88095a4aae4158",
   "abbcd5364205f801",
+  "b801f443ba006c9c",
   "c3fd491a46d0bf06",
+  "c5eedf43a33b62fc",
+  "d79d3a70fc2c1f41",
+  "d953d813c0514acd",
   "dd7f474a52447516",
+  "df61db678c75b907",
+  "e9d59ade3e89fced",
+  "ec9b927207bf9d5e",
+  "ecb08844f1b4629f",
+  "f10949dbbb1e9b6e",
   "f97c6cd3aaa90916",
   "fabbf0c0e3629936",
   "fc7025863f2cc458"
