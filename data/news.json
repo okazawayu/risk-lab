@@ -1,7 +1,27 @@
 {
- "updated": "2026-12-13T17:58:44.930755+09:00",
+ "updated": "2026-12-14T18:19:18.301549+09:00",
  "model": "gemini-3.5-flash-lite",
  "items": [
+  {
+   "id": "c00028d4e1e51616",
+   "source": "金融庁",
+   "title": "金融審議会「ディスクロージャーワーキング・グループ」（第７回）議事録について公表しました。",
+   "title_ja": "",
+   "url": "https://www.fsa.go.jp/singi/singi_kinyu/disclosure_wg/gijiroku/20261118.html",
+   "published": "2026-12-14T17:00:00+09:00",
+   "summary": [
+    "金融審議会ディスクロージャーワーキング・グループ第7回会合の議事録公表",
+    "経済団体連合会等から有価証券報告書を含む開示制度の見直しに関する説明",
+    "開示書類の重複や負荷の現状、および開示制度全体の最適化について議論"
+   ],
+   "insight": "上場企業のガバナンスや開示実務を担当する組織に対し、情報開示の効率化やガバナンス体制の見直しの論点で影響を与えます。",
+   "kind": "policy",
+   "tags": [
+    "gov-01",
+    "gov-03",
+    "gov-10"
+   ]
+  },
   {
    "id": "6f39573d63aa0f7b",
    "source": "金融庁",
@@ -38,6 +58,64 @@
    "tags": [
     "ir-01",
     "ir-03"
+   ]
+  },
+  {
+   "id": "ff7122ab1712c071",
+   "source": "NIST CSRC",
+   "title": "NIST IR 8605 ipd Series Released for Comments",
+   "title_ja": "",
+   "url": "https://csrc.nist.gov/News/2026/nist-ir-8605-ipd-series-released-for-comments",
+   "published": "2026-12-11T12:00:00+09:00",
+   "summary": [
+    "NISTはNIST IR 8605（COSIS）の初期パブリックドラフトを公開した。",
+    "予測型SIシステムのセキュリティとプライバシー管理策を提案している。",
+    "パブリックコメントの受付期間は2027年2月12日までである。"
+   ],
+   "insight": "AI・先進技術を活用するすべての業種のクライアントに対し、リスク管理フレームワークやセキュリティ統制の適用において影響を与える。",
+   "kind": "policy",
+   "tags": [
+    "gov-09",
+    "gov-05"
+   ]
+  },
+  {
+   "id": "b01eae781866a066",
+   "source": "NIST",
+   "title": "IR 8605, Control Overlays for Securing SI Systems: Overview and MethodologyInitial Public Draft",
+   "title_ja": "NIST IR 8605: SIシステムセキュリティのためのコントロールオーバーレイ（初期公的ドラフト）",
+   "url": "https://csrc.nist.gov/pubs/ir/8605/ipd",
+   "published": "2026-12-11T00:00:00-05:00",
+   "summary": [
+    "NISTがSIシステム向けコントロールオーバーレイ（COSIS）の初版2巻の初期ドラフトを公開した。",
+    "IR 8605は範囲定義やリスク評価などのCOSIS手法を確立し、IR 8605Aは予測型SIシステムの管理策を提案する。",
+    "パブリックコメントの受付期間は2027年2月12日までである。"
+   ],
+   "insight": "AIや先端技術（SIシステム）を利用する組織のセキュリティリスク管理において、NIST SP 800-53をベースとした統制管理策の適用に影響を与える。",
+   "kind": "policy",
+   "tags": [
+    "gov-09",
+    "gov-05"
+   ]
+  },
+  {
+   "id": "384d5819fbd83d2c",
+   "source": "NIST",
+   "title": "IR 8605A, Control Overlays for Securing SI Systems: Controls for Securing Predictive SI SystemsInitial Public Draft",
+   "title_ja": "NIST IR 8605A 予測型SIシステムセキュリティのためのコントロールオーバーレイ（初期公募案）",
+   "url": "https://csrc.nist.gov/pubs/ir/8605/a/ipd",
+   "published": "2026-12-11T00:00:00-05:00",
+   "summary": [
+    "NISTは予測型SIシステムのセキュリティとプライバシーリスクを管理する草案を公開した。",
+    "SP 800-53のコントロールを活用し、SIシステムのライフサイクル全体に適用するガイドラインを提案している。",
+    "NISTは公開された草案に対して意見やフィードバックを求めている。"
+   ],
+   "insight": "AIや先進的システムを導入・開発する全業界のクライアントに対し、リスク管理フレームワークやセキュリティ統制の設計において影響を与える。",
+   "kind": "policy",
+   "tags": [
+    "gov-09",
+    "gov-08",
+    "gov-05"
    ]
   },
   {
@@ -774,6 +852,25 @@
    ]
   },
   {
+   "id": "3a876343d1de8748",
+   "source": "NIST CSRC",
+   "title": "Adversarial Machine Learning Taxonomy 2026 | Draft",
+   "title_ja": "敵対的機械学習の分類と用語集に関するドラフトレポートの公開",
+   "url": "https://csrc.nist.gov/News/2026/adversarial-machine-learning-taxonomy-2026-draft",
+   "published": "2026-11-09T12:00:00+09:00",
+   "summary": [
+    "NISTが敵対的機械学習（AML）の分類と用語に関するドラフト報告書を公開した。",
+    "エージェント型SIシステムの攻撃と緩和策に焦点を当てた概念階層を提示している。",
+    "AIシステムのセキュリティ評価や管理に関わる組織向けに共通言語を提供する。"
+   ],
+   "insight": "AIや機械学習を活用するシステムを開発・運用する企業のITガバナンスおよびリスク管理において、AI特有のセキュリティ脅威と緩和策を整理する際の基準として影響を与える。",
+   "kind": "policy",
+   "tags": [
+    "gov-03",
+    "gov-05"
+   ]
+  },
+  {
    "id": "55f05ecac18ff77c",
    "source": "CISA",
    "title": "CISA Announces Enhanced Reporting Form for Cyber Incidents",
@@ -852,6 +949,60 @@
    ]
   },
   {
+   "id": "d8d5b936e75f1194",
+   "source": "NIST",
+   "title": "SP 800-108 Rev. 2, Pre-Draft Call for Comments: Recommendation for Key Derivation Using Pseudorandom FunctionsInitial Preliminary Draft",
+   "title_ja": "NIST SP 800-108 Rev. 2：疑似ランダム関数を用いた鍵導出に関する勧告の改訂に向けた意見募集",
+   "url": "https://csrc.nist.gov/pubs/sp/800/108/r2/iprd",
+   "published": "2026-11-04T00:00:00-05:00",
+   "summary": [
+    "NISTはSP 800-108 Rev.1の改訂を計画し、パブリックコメントを募集する。",
+    "暗号学的研究により特定の鍵導出方式におけるセキュリティ上の課題が指摘されている。",
+    "本改訂では、CMAC、HMAC、KMAC等を用いた鍵導出関数の見直しが行われる。"
+   ],
+   "insight": "金融機関やクラウド事業者など、強固な暗号実装や鍵管理を求められるクライアントに対し、暗号アルゴリズムの標準化動向を踏まえたリスク評価の論点として影響する。",
+   "kind": "policy",
+   "tags": [
+    "gov-05"
+   ]
+  },
+  {
+   "id": "dcbd4fae6221006c",
+   "source": "NIST CSRC",
+   "title": "Small Business Cybersecurity: Non-Employer Firms",
+   "title_ja": "小規模企業のサイバーセキュリティ：従業員を持たない企業",
+   "url": "https://csrc.nist.gov/News/2026/small-biz-cybersecurity-non-employer-firms-final",
+   "published": "2026-11-02T12:00:00+09:00",
+   "summary": [
+    "NIST CSRCが従業員を持たない小規模企業向けのサイバーセキュリティに関する情報を公開した",
+    "小規模事業者特有のリスクや対策のあり方に焦点を当てている"
+   ],
+   "insight": "サプライチェーンの下流に位置する中小企業や小規模事業者の取引先を持つクライアント企業に対し、サプライチェーン全体でのセキュリティ管理策の見直しや支援の観点で影響を与える。",
+   "kind": "policy",
+   "tags": [
+    "gov-08",
+    "gov-03"
+   ]
+  },
+  {
+   "id": "79aee5a5abd0cc36",
+   "source": "NIST CSRC",
+   "title": "NIST Releases IR 8621",
+   "title_ja": "NIST、スーパーインテリジェンス（SI）インシデント管理に関するIR 8621を公開",
+   "url": "https://csrc.nist.gov/News/2026/nist-releases-ir-8621",
+   "published": "2026-11-02T12:00:00+09:00",
+   "summary": [
+    "NISTはSIインシデント管理に関するワークショップの成果をまとめたIR 8621を公開した。",
+    "サイバー攻撃や誤用、誤作動などSIシステムに関する特有のインシデント管理の課題を検証している。",
+    "NIST SP 800-61の更新や、モデル開発者等のインシデント対応準備を支援する新たなリソースの検討が今後の課題とされている。"
+   ],
+   "insight": "AI・先端技術を活用するクライアントに対し、AIシステム特有の誤作動やセキュリティ脅威を想定したインシデント対応体制の見直しという論点で影響を与える。",
+   "kind": "policy",
+   "tags": [
+    "ir-01"
+   ]
+  },
+  {
    "id": "9cac160b2394811d",
    "source": "CISA",
    "title": "CISA Kicks Off Critical Infrastructure Security and Resilience Month 2026",
@@ -916,6 +1067,7 @@
   "0831e2b4e0d9266c",
   "094134bd1ccd40b7",
   "0a9b27c066012c5b",
+  "0bb9ef7b87d8f183",
   "1158ef341269dc4e",
   "1210d5988d3643ea",
   "16211de4e5b350ee",
@@ -931,11 +1083,15 @@
   "31b8b3e9ba1b5f37",
   "31f127caeafa8b47",
   "328f6c84014235db",
+  "384d5819fbd83d2c",
   "396d29eb167b623a",
   "3a08f559ed364eec",
+  "3a876343d1de8748",
   "3c22c360661bd749",
   "3def97096f7af5e5",
   "3e75917bd2ab1822",
+  "43ba5ebd94c1467c",
+  "44e7a9c1ccaa053c",
   "47fae8f8ef0327ca",
   "4d1f918143b4436a",
   "50f395e5e66b2649",
@@ -948,14 +1104,18 @@
   "614d0a39370818cc",
   "6540f88ddadeb5ad",
   "6777badfb9de7dc2",
+  "67f92dd646275765",
   "6cfc350dd4733d83",
   "6f39573d63aa0f7b",
   "70158a907b2222ff",
   "710fd8a43d408aaf",
   "7587858b514b00e0",
+  "760d17bb986b07e3",
   "76677ced4fda7fa6",
+  "79aee5a5abd0cc36",
   "7d62418b6940b5a3",
   "8067e85b80631a8f",
+  "817dd52010dc6b38",
   "83b658a43e679124",
   "8691bcac373855ea",
   "8760d799365353b0",
@@ -963,21 +1123,28 @@
   "8bfb0e08f61c436f",
   "8de573ba4a221a4a",
   "936977135e51360c",
+  "958fccaf65df7144",
   "9cac160b2394811d",
+  "9d4d8a63044ca00d",
   "a12b72af3528db74",
+  "a3ef3fc80efe6d7c",
   "a45caf1261912674",
   "a8247682821ad9c1",
   "ab88095a4aae4158",
   "abbcd5364205f801",
   "af7d8660982f0667",
+  "b01eae781866a066",
   "b554ceafeca62deb",
   "b801f443ba006c9c",
+  "c00028d4e1e51616",
   "c3fd491a46d0bf06",
   "c5eedf43a33b62fc",
   "ccf5c040b0fb4ce8",
   "d060a03f2b5a9e02",
   "d79d3a70fc2c1f41",
+  "d8d5b936e75f1194",
   "d953d813c0514acd",
+  "dcbd4fae6221006c",
   "dd7f474a52447516",
   "df61db678c75b907",
   "e9d59ade3e89fced",
@@ -987,6 +1154,7 @@
   "f16ded69407e2fc7",
   "f97c6cd3aaa90916",
   "fabbf0c0e3629936",
-  "fc7025863f2cc458"
+  "fc7025863f2cc458",
+  "ff7122ab1712c071"
  ]
 }
