@@ -1,7 +1,114 @@
 {
- "updated": "2026-12-16T00:14:03.681230+09:00",
+ "updated": "2026-12-16T18:25:08.264034+09:00",
  "model": "gemini-3.5-flash-lite",
  "items": [
+  {
+   "id": "7de6f0ba36cdec13",
+   "source": "個人情報保護委員会",
+   "title": "パーク24株式会社及びタイムズモビリティ株式会社に対する個人情報の保護に関する法律に基づく行政上の対応について(令和8年12月16日)",
+   "title_ja": "",
+   "url": "https://www.ppc.go.jp/news/press/2026/261216_houdou",
+   "published": "2026-12-16T12:00:00+09:00",
+   "summary": [
+    "個人情報保護委員会がパーク24及びタイムズモビリティに対し行政上の対応を実施した。",
+    "個人情報の保護に関する法律に基づく措置として発表された。"
+   ],
+   "insight": "個人情報を扱うすべての業界のクライアントに対し、法規制遵守の徹底および個人情報漏えいリスクに対する管理体制見直しの論点で影響する。",
+   "kind": "policy",
+   "tags": [
+    "ir-04"
+   ]
+  },
+  {
+   "id": "075d5c4159d78441",
+   "source": "JPCERT/CC",
+   "title": "Weekly Report: Sambaに複数の脆弱性",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/wr/2026/wr261216.html#1",
+   "published": "2026-12-16T09:09:00+09:00",
+   "summary": [
+    "SambaやMongoDBなど複数の製品に脆弱性が存在します。",
+    "一部の脆弱性については製品の悪用が確認されています。",
+    "各開発者が提供する修正済みバージョンへの更新が必要です。"
+   ],
+   "insight": "すべての業種におけるIT資産の管理者に対して、迅速な脆弱性情報の把握と修正プログラムの適用管理が求められます。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov-08"
+   ]
+  },
+  {
+   "id": "4ecb901ccde8e634",
+   "source": "JPCERT/CC",
+   "title": "Weekly Report: MongoDBに複数の脆弱性",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/wr/2026/wr261216.html#2",
+   "published": "2026-12-16T09:09:00+09:00",
+   "summary": [
+    "JPCERT/CCがSambaやMongoDBなど複数の製品に関する週報を公開した。",
+    "各製品に複数の脆弱性が存在し、修正済みバージョンへの更新が必要である。",
+    "一部の脆弱性についてはすでに悪用が確認されている。"
+   ],
+   "insight": "多様なソフトウェア製品の脆弱性が一斉に報告されており、全業界のクライアントにおいて迅速なパッチ適用と脆弱性管理プロセスの徹底が求められる。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov-08"
+   ]
+  },
+  {
+   "id": "a03bc341f6d097af",
+   "source": "JPCERT/CC",
+   "title": "Weekly Report: PaperCut NG/MFに複数の脆弱性",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/wr/2026/wr261216.html#3",
+   "published": "2026-12-16T09:09:00+09:00",
+   "summary": [
+    "JPCERT/CCが週報で各種ソフトウェアの脆弱性を公開した",
+    "Samba、MongoDB、PaperCutなど多数の製品が影響を受ける",
+    "各製品は修正済みバージョンへの更新が推奨されている"
+   ],
+   "insight": "IT資産を保有するすべての企業において、脆弱性情報の収集と迅速なパッチ適用によるリスク低減管理策が求められる。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov-08"
+   ]
+  },
+  {
+   "id": "a9c15642ffa49263",
+   "source": "JPCERT/CC",
+   "title": "Weekly Report: Citrix NetScaler ADC、GatewayおよびSVMに複数の脆弱性",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/wr/2026/wr261216.html#4",
+   "published": "2026-12-16T09:09:00+09:00",
+   "summary": [
+    "JPCERT/CCが週報で各種ソフトウェアの脆弱性情報を公開",
+    "Citrix NetScaler ADCやGateway等に複数の脆弱性",
+    "Fortinet製品やCisco製品などでは脆弱性の悪用を確認"
+   ],
+   "insight": "すべての業種のクライアントに対して、該当製品の迅速なアップデートおよび脆弱性管理プロセスの徹底を促す必要がある。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov-05"
+   ]
+  },
+  {
+   "id": "068e604b8fd034a3",
+   "source": "JPCERT/CC",
+   "title": "Weekly Report: Apache HTTP Serverに複数の脆弱性",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/wr/2026/wr261216.html#5",
+   "published": "2026-12-16T09:09:00+09:00",
+   "summary": [
+    "JPCERT/CCより複数の製品に関する脆弱性情報が公開された",
+    "Apache HTTP ServerやSambaなどに複数の脆弱性が確認されている",
+    "各製品の管理者は修正済みバージョンへの更新が必要となる"
+   ],
+   "insight": "システム開発や運用を担当するIT部門を持つ企業に対し、公開された脆弱性情報に基づいた迅速なパッチ適用と資産管理の徹底を促す。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov-08"
+   ]
+  },
   {
    "id": "c00028d4e1e51616",
    "source": "金融庁",
@@ -1082,6 +1189,8 @@
  ],
  "seen": [
   "001497ca1a9aebfc",
+  "068e604b8fd034a3",
+  "075d5c4159d78441",
   "0831e2b4e0d9266c",
   "094134bd1ccd40b7",
   "0a9b27c066012c5b",
@@ -1091,6 +1200,7 @@
   "16211de4e5b350ee",
   "172e0c6e2c7b9295",
   "198f2b856718a3eb",
+  "1d39bc00b3a7ab70",
   "1d5b91be8f62cd11",
   "1e3d629ad42bc041",
   "2088530cea2577b2",
@@ -1112,9 +1222,11 @@
   "3e75917bd2ab1822",
   "43ba5ebd94c1467c",
   "44e7a9c1ccaa053c",
+  "451ad388f9fcdd66",
   "47fae8f8ef0327ca",
   "4881c4f5ca06688b",
   "4d1f918143b4436a",
+  "4ecb901ccde8e634",
   "50f395e5e66b2649",
   "51b668910897693d",
   "54fc16f639eea662",
@@ -1137,6 +1249,7 @@
   "76677ced4fda7fa6",
   "79aee5a5abd0cc36",
   "7d62418b6940b5a3",
+  "7de6f0ba36cdec13",
   "8067e85b80631a8f",
   "817dd52010dc6b38",
   "83b658a43e679124",
@@ -1147,13 +1260,16 @@
   "8de573ba4a221a4a",
   "936977135e51360c",
   "958fccaf65df7144",
+  "9758e2972a6c4a55",
   "9cac160b2394811d",
   "9d4d8a63044ca00d",
+  "a03bc341f6d097af",
   "a12b72af3528db74",
   "a21f3d755c0957c5",
   "a3ef3fc80efe6d7c",
   "a45caf1261912674",
   "a8247682821ad9c1",
+  "a9c15642ffa49263",
   "ab88095a4aae4158",
   "abbcd5364205f801",
   "af7d8660982f0667",
@@ -1163,11 +1279,14 @@
   "b801f443ba006c9c",
   "bae9f9f5f3297997",
   "c00028d4e1e51616",
+  "c31fba07d4ac02df",
   "c3d66d25fb5df830",
   "c3fd491a46d0bf06",
   "c5eedf43a33b62fc",
   "c8159f6d24ac00f7",
   "ccf5c040b0fb4ce8",
+  "cdbd55e2e95c5aab",
+  "cf49ffb567182dbd",
   "d060a03f2b5a9e02",
   "d79d3a70fc2c1f41",
   "d8d5b936e75f1194",
@@ -1181,6 +1300,7 @@
   "ecb08844f1b4629f",
   "f10949dbbb1e9b6e",
   "f16ded69407e2fc7",
+  "f1e254a1a1d543d3",
   "f97c6cd3aaa90916",
   "fabbf0c0e3629936",
   "fc7025863f2cc458",
