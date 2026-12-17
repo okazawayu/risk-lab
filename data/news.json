@@ -1,7 +1,26 @@
 {
- "updated": "2026-12-16T18:25:08.264034+09:00",
+ "updated": "2026-12-17T10:41:32.800936+09:00",
  "model": "gemini-3.5-flash-lite",
  "items": [
+  {
+   "id": "b1695df99801e2e2",
+   "source": "金融庁",
+   "title": "基幹インフラ制度における手続きについて更新しました。",
+   "title_ja": "",
+   "url": "https://www.fsa.go.jp/common/shinsei/economicsecurity/infrastructure.html",
+   "published": "2026-12-16T15:00:00+09:00",
+   "summary": [
+    "金融庁は基幹インフラ制度における各種手続きの受付を行っている。",
+    "届出はe-Gov電子申請サービスまたはメールにより提出が可能である。",
+    "供給者等が直接金融庁に情報を提出するバイパスの手続きが規定されている。"
+   ],
+   "insight": "金融業界や重要インフラに関わるクライアントに対し、経済安全保障推進法に基づくサプライチェーンリスク管理や調達プロセスの遵守において影響を与える。",
+   "kind": "policy",
+   "tags": [
+    "gov-08",
+    "gov-04"
+   ]
+  },
   {
    "id": "7de6f0ba36cdec13",
    "source": "個人情報保護委員会",
@@ -104,6 +123,96 @@
     "各製品の管理者は修正済みバージョンへの更新が必要となる"
    ],
    "insight": "システム開発や運用を担当するIT部門を持つ企業に対し、公開された脆弱性情報に基づいた迅速なパッチ適用と資産管理の徹底を促す。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov-08"
+   ]
+  },
+  {
+   "id": "b402142854d1256d",
+   "source": "JPCERT/CC",
+   "title": "Weekly Report: Unboundに複数の脆弱性",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/wr/2026/wr261216.html#6",
+   "published": "2026-12-16T09:09:00+09:00",
+   "summary": [
+    "JPCERT/CCが週報で各種ソフトウェアの複数の脆弱性を公表",
+    "Samba、MongoDB、Apache HTTP Serverなどが対象",
+    "当該製品を修正済みバージョンに更新することが推奨される"
+   ],
+   "insight": "ITインフラや業務アプリケーションを運用するすべての企業において、迅速な脆弱性情報の把握と修正プログラムの適用管理が求められる。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov-08"
+   ]
+  },
+  {
+   "id": "697317d998c22e5b",
+   "source": "JPCERT/CC",
+   "title": "Weekly Report: 複数のFortinet製品に脆弱性",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/wr/2026/wr261216.html#7",
+   "published": "2026-12-16T09:09:00+09:00",
+   "summary": [
+    "JPCERT/CCが週次レポートで複数の製品に関する脆弱性情報を公開した。",
+    "Fortinet製品やCisco Secure Email Gatewayなどでは脆弱性の悪用が確認されている。",
+    "各製品の脆弱性は、修正済みのバージョンへ更新することで解決する。"
+   ],
+   "insight": "幅広いソフトウェアやネットワーク機器に脆弱性が確認されており、情報システム部門を持つすべてのクライアントにおいて、迅速なアップデート対応が求められる。",
+   "kind": "vulnerability",
+   "tags": [
+    "ir-01"
+   ]
+  },
+  {
+   "id": "98790352293860ea",
+   "source": "JPCERT/CC",
+   "title": "Weekly Report: Cisco Secure Email Gatewayに任意のOSコマンド実行につながる脆弱性",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/wr/2026/wr261216.html#8",
+   "published": "2026-12-16T09:09:00+09:00",
+   "summary": [
+    "Cisco Secure Email Gatewayに任意のOSコマンド実行の脆弱性がある。",
+    "SambaやMongoDBなど複数の主要製品に脆弱性が確認されている。",
+    "各製品の修正済みバージョンへのアップデートが必要である。"
+   ],
+   "insight": "幅広いソフトウェア製品を利用する企業のIT部門やシステム管理者に対し、迅速な脆弱性修正プログラムの適用管理（パッチ管理）を促す論点となる。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov-08"
+   ]
+  },
+  {
+   "id": "5387b79c2cfc240e",
+   "source": "JPCERT/CC",
+   "title": "Weekly Report: 複数のAtlassian製品に脆弱性",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/wr/2026/wr261216.html#9",
+   "published": "2026-12-16T09:09:00+09:00",
+   "summary": [
+    "JPCERT/CCより複数の製品に関する脆弱性情報が公開された。",
+    "Atlassian製品、Fortinet製品、Cisco製品などで脆弱性が確認されている。",
+    "各開発者が提供する情報をもとに、修正済みのバージョンへの更新が必要である。"
+   ],
+   "insight": "多様なソフトウェア製品群における複数ベンダーの脆弱性情報であり、IT資産管理および脆弱性管理プロセスの確実な実行が全業界のクライアントに求められる。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov-08"
+   ]
+  },
+  {
+   "id": "a4c831cfb275c847",
+   "source": "JPCERT/CC",
+   "title": "Weekly Report: PowerCMSにOSコマンドインジェクションの脆弱性",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/wr/2026/wr261216.html#10",
+   "published": "2026-12-16T09:09:00+09:00",
+   "summary": [
+    "Samba、MongoDB、PowerCMSなど複数の製品に脆弱性",
+    "一部の脆弱性については悪用が確認されている",
+    "各製品の修正済みバージョンへの更新が必要"
+   ],
+   "insight": "すべての業種のIT管理部門・システム運用のクライアントを対象に、週次で公開される各種ソフトウェアの脆弱性情報に基づく迅速なアップデート適用管理の徹底を促す。",
    "kind": "vulnerability",
    "tags": [
     "gov-08"
@@ -1195,16 +1304,20 @@
   "094134bd1ccd40b7",
   "0a9b27c066012c5b",
   "0bb9ef7b87d8f183",
+  "10c19ccdd4da01ee",
   "1158ef341269dc4e",
   "1210d5988d3643ea",
   "16211de4e5b350ee",
   "172e0c6e2c7b9295",
+  "18f216959a60813e",
   "198f2b856718a3eb",
   "1d39bc00b3a7ab70",
   "1d5b91be8f62cd11",
+  "1d69aeee4e6bff5d",
   "1e3d629ad42bc041",
   "2088530cea2577b2",
   "20d4af441f8133ad",
+  "22cd0c7322d6674c",
   "27535e6d1d1baf41",
   "29bef81b1b33612c",
   "2a818c803f1094a3",
@@ -1229,6 +1342,7 @@
   "4ecb901ccde8e634",
   "50f395e5e66b2649",
   "51b668910897693d",
+  "5387b79c2cfc240e",
   "54fc16f639eea662",
   "55f05ecac18ff77c",
   "55f107a07a6ca499",
@@ -1240,6 +1354,7 @@
   "66bb7e051eee36e0",
   "6777badfb9de7dc2",
   "67f92dd646275765",
+  "697317d998c22e5b",
   "6cfc350dd4733d83",
   "6f39573d63aa0f7b",
   "70158a907b2222ff",
@@ -1261,6 +1376,7 @@
   "936977135e51360c",
   "958fccaf65df7144",
   "9758e2972a6c4a55",
+  "98790352293860ea",
   "9cac160b2394811d",
   "9d4d8a63044ca00d",
   "a03bc341f6d097af",
@@ -1268,13 +1384,16 @@
   "a21f3d755c0957c5",
   "a3ef3fc80efe6d7c",
   "a45caf1261912674",
+  "a4c831cfb275c847",
   "a8247682821ad9c1",
   "a9c15642ffa49263",
   "ab88095a4aae4158",
   "abbcd5364205f801",
   "af7d8660982f0667",
   "b01eae781866a066",
+  "b1695df99801e2e2",
   "b1b240c81cc57835",
+  "b402142854d1256d",
   "b554ceafeca62deb",
   "b801f443ba006c9c",
   "bae9f9f5f3297997",
@@ -1304,6 +1423,7 @@
   "f97c6cd3aaa90916",
   "fabbf0c0e3629936",
   "fc7025863f2cc458",
+  "ff2126a83f7ada21",
   "ff7122ab1712c071"
  ]
 }
