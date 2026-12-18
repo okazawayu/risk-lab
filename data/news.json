@@ -1,7 +1,45 @@
 {
- "updated": "2026-12-17T10:41:32.800936+09:00",
+ "updated": "2026-12-18T09:07:39.844286+09:00",
  "model": "gemini-3.5-flash-lite",
  "items": [
+  {
+   "id": "5d6efcc635f03694",
+   "source": "JPCERT/CC",
+   "title": "注意喚起: Cisco Secure Firewall ASAおよびSecure FTDにおけるヒープベースのバッファーオーバーフローの脆弱性（CVE-2026-131524）に関する注意喚起 (公開)",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/at/2026/at260040.html",
+   "published": "2026-12-17T15:50:00+09:00",
+   "summary": [
+    "Cisco Secure Firewall ASAおよびFTDに重大な脆弱性が確認された",
+    "遠隔からのDoSや任意コード実行の恐れがあり、悪用が確認されている",
+    "対象製品を利用している場合は速やかなアップデートの実施が推奨される"
+   ],
+   "insight": "ネットワーク機器を導入しているすべての企業において、Cisco製ファイアウォールのVPN機能における脆弱性への迅速なアップデート対応が急務となる。",
+   "kind": "vulnerability",
+   "tags": [
+    "ir-01",
+    "gov-08"
+   ]
+  },
+  {
+   "id": "9da65a25b56814ab",
+   "source": "IPA",
+   "title": "【再度周知】IISとASP.NETに関連する脆弱性「NemesIIS」（CVE-2026-142748）に関する対応について",
+   "title_ja": "",
+   "url": "https://www.ipa.go.jp/security/security-alert/2026/alert20261217.html",
+   "published": "2026-12-17T00:00:00+09:00",
+   "summary": [
+    "IISとASP.NETに関連する脆弱性「NemesIIS」についてIPAが再度周知を行った",
+    "国内企業から本脆弱性の悪用による被害事案の報告が複数寄せられている",
+    "更新プログラムの適用状況確認や侵害有無の調査、ログ確認が強く推奨される"
+   ],
+   "insight": "IISやASP.NETを利用するシステムを保有する全ての業界のクライアントに対し、迅速なパッチ適用と侵害有無の調査（ログ確認や永続化の排除）を促す重要な技術情報である。",
+   "kind": "vulnerability",
+   "tags": [
+    "ir-01",
+    "ir-03"
+   ]
+  },
   {
    "id": "b1695df99801e2e2",
    "source": "金融庁",
@@ -216,6 +254,78 @@
    "kind": "vulnerability",
    "tags": [
     "gov-08"
+   ]
+  },
+  {
+   "id": "cf7dfeb8ddb44986",
+   "source": "JPCERT/CC",
+   "title": "Weekly Report: 複数のMozilla製品に脆弱性",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/wr/2026/wr261216.html#11",
+   "published": "2026-12-16T09:09:00+09:00",
+   "summary": [
+    "JPCERT/CCより複数の製品に関する脆弱性情報が公開された",
+    "SambaやMozilla製品、Fortinet製品などに複数の脆弱性が含まれる",
+    "各開発者が提供する修正済みバージョンへの更新が推奨される"
+   ],
+   "insight": "幅広いソフトウェアやハードウェア製品に脆弱性が確認されており、IT資産を保有する全クライアント企業において迅速なバージョンアップ管理が必要となる。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov-08"
+   ]
+  },
+  {
+   "id": "b032e878a71b91b5",
+   "source": "JPCERT/CC",
+   "title": "Weekly Report: 複数のWatchGuard製品に脆弱性",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/wr/2026/wr261216.html#12",
+   "published": "2026-12-16T09:09:00+09:00",
+   "summary": [
+    "Samba、MongoDBなどに複数の脆弱性が含まれている。",
+    "CitrixやFortinetなどの製品に複数の脆弱性が確認されている。",
+    "各製品の脆弱性は修正済みバージョンへの更新で解決する。"
+   ],
+   "insight": "幅広いソフトウェア製品における脆弱性情報であり、IT資産を保有する全クライアントにおいて速やかな脆弱性管理とパッチ適用が求められる。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov-08"
+   ]
+  },
+  {
+   "id": "37dadb48fdf29b52",
+   "source": "JPCERT/CC",
+   "title": "Weekly Report: Google Chromeに複数の脆弱性",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/wr/2026/wr261216.html#13",
+   "published": "2026-12-16T09:09:00+09:00",
+   "summary": [
+    "Google Chromeを含む複数の主要製品に複数の脆弱性が確認された",
+    "一部の製品では脆弱性の悪用やコマンド実行のリスクが報告されている",
+    "各開発者が提供する情報を参照し、修正済みバージョンへの更新が必要である"
+   ],
+   "insight": "すべての業種・組織において、端末やサーバーで利用される各種ソフトウェアの脆弱性管理と速やかなパッチ適用管理に影響します。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov"
+   ]
+  },
+  {
+   "id": "4e7d8512bcaec0d1",
+   "source": "JPCERT/CC",
+   "title": "Weekly Report: 複数のIvanti製品に脆弱性",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/wr/2026/wr261216.html#14",
+   "published": "2026-12-16T09:09:00+09:00",
+   "summary": [
+    "JPCERT/CCより複数の製品に関する脆弱性情報が公開された。",
+    "Samba、MongoDB、Fortinet製品などに複数の脆弱性が含まれる。",
+    "各開発者が提供する情報を参照し、修正済みバージョンへの更新が必要である。"
+   ],
+   "insight": "多様なソフトウェア製品に脆弱性が確認されており、IT資産を保有する全クライアントにおいて迅速な脆弱性管理とアップデートの実施が求められる。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov-05"
    ]
   },
   {
@@ -1326,6 +1436,7 @@
   "31b8b3e9ba1b5f37",
   "31f127caeafa8b47",
   "328f6c84014235db",
+  "37dadb48fdf29b52",
   "384d5819fbd83d2c",
   "396d29eb167b623a",
   "3a08f559ed364eec",
@@ -1339,6 +1450,7 @@
   "47fae8f8ef0327ca",
   "4881c4f5ca06688b",
   "4d1f918143b4436a",
+  "4e7d8512bcaec0d1",
   "4ecb901ccde8e634",
   "50f395e5e66b2649",
   "51b668910897693d",
@@ -1347,7 +1459,9 @@
   "55f05ecac18ff77c",
   "55f107a07a6ca499",
   "56c456284b2b36b6",
+  "5864648db5061d09",
   "5d201a890fa335c4",
+  "5d6efcc635f03694",
   "614d0a39370818cc",
   "6540f88ddadeb5ad",
   "6684ec41420f16c3",
@@ -1379,6 +1493,7 @@
   "98790352293860ea",
   "9cac160b2394811d",
   "9d4d8a63044ca00d",
+  "9da65a25b56814ab",
   "a03bc341f6d097af",
   "a12b72af3528db74",
   "a21f3d755c0957c5",
@@ -1391,10 +1506,13 @@
   "abbcd5364205f801",
   "af7d8660982f0667",
   "b01eae781866a066",
+  "b032e878a71b91b5",
+  "b04cea77763d490a",
   "b1695df99801e2e2",
   "b1b240c81cc57835",
   "b402142854d1256d",
   "b554ceafeca62deb",
+  "b5ff316706ab1201",
   "b801f443ba006c9c",
   "bae9f9f5f3297997",
   "c00028d4e1e51616",
@@ -1406,6 +1524,7 @@
   "ccf5c040b0fb4ce8",
   "cdbd55e2e95c5aab",
   "cf49ffb567182dbd",
+  "cf7dfeb8ddb44986",
   "d060a03f2b5a9e02",
   "d79d3a70fc2c1f41",
   "d8d5b936e75f1194",
