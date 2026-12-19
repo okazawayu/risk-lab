@@ -1,7 +1,98 @@
 {
- "updated": "2026-12-18T09:07:39.844286+09:00",
+ "updated": "2026-12-19T09:03:28.150836+09:00",
  "model": "gemini-3.5-flash-lite",
  "items": [
+  {
+   "id": "ef6f198b4036c5df",
+   "source": "JPCERT/CC",
+   "title": "注意喚起: Node.js同梱のV8が実装するJSON.parse()におけるメモリ破損の脆弱性（CVE-2026-143945）に関する注意喚起 (公開)",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/at/2026/at260041.html",
+   "published": "2026-12-18T15:31:00+09:00",
+   "summary": [
+    "Node.js同梱のV8のJSON.parse()にメモリ破損の脆弱性（CVE-2026-143945）が確認された。",
+    "悪用されるとDoS攻撃やサーバー上での任意コード実行のリスクがある。",
+    "Node.jsプロジェクトは修正済みバージョンへのアップデートとプロセスの再起動を推奨している。"
+   ],
+   "insight": "Node.jsを利用したWebサービスやAPIを開発・運用する全業界のクライアントに対し、迅速な脆弱性修正プログラムの適用と影響範囲の特定を促す。",
+   "kind": "vulnerability",
+   "tags": [
+    "ir-01"
+   ]
+  },
+  {
+   "id": "89d71716698a10f9",
+   "source": "経済産業省",
+   "title": "「防衛産業基盤戦略」を策定しました",
+   "title_ja": "",
+   "url": "https://www.meti.go.jp/press/2026/12/20261218003.html",
+   "published": "2026-12-18T12:00:00+09:00",
+   "summary": [
+    "防衛省と経済産業省が「防衛産業基盤戦略」を策定・公表した。",
+    "防衛産業基盤整備機構の設立による多様な主体の参画促進を図る。",
+    "強靱で国際競争力を備えた防衛産業基盤の構築を目指す。"
+   ],
+   "insight": "防衛産業や関連するサプライチェーンに関与する製造・IT企業のクライアントに対し、セキュリティ基準の遵守やサプライチェーンリスク管理の観点で影響を与えます。",
+   "kind": "policy",
+   "tags": [
+    "gov-08"
+   ]
+  },
+  {
+   "id": "034856133430d8a4",
+   "source": "ENISA",
+   "title": "Joint statement on the increased level of cyber threat activities across the Union",
+   "title_ja": "EU域内におけるサイバー脅威活動の活発化に関する共同声明",
+   "url": "https://www.enisa.europa.eu/news/joint-statement-on-the-increased-level-of-cyber-threat-activities-across-the-union",
+   "published": "2026-12-18T12:00:00+09:00",
+   "summary": [
+    "ENISA、EU CSIRTsネットワーク、Europolが脅威動向に関する共同声明を発表した。",
+    "AIを活用した攻撃フレームワーク（AOF）の台頭により、攻撃の自動化や大規模化が懸念されている。",
+    "脆弱性の発見と悪用が増加しており、組織のCSIRTやIT部門への運用負荷が高まっている。"
+   ],
+   "insight": "欧州で事業を展開するクライアントに対し、AIを活用した自動化攻撃やサプライチェーン全体の脆弱性管理の強化という観点で影響を与える。",
+   "kind": "threat",
+   "tags": [
+    "ir-02",
+    "bcp-09"
+   ]
+  },
+  {
+   "id": "e022b7be03eb717c",
+   "source": "IPA",
+   "title": "Cisco Secure Firewall ASAおよびCisco Secure FTDの脆弱性対策について(CVE-2026-131524)",
+   "title_ja": "",
+   "url": "https://www.ipa.go.jp/security/security-alert/2026/alert20261218_2.html",
+   "published": "2026-12-18T00:00:00+09:00",
+   "summary": [
+    "Cisco Secure Firewall ASAおよびFTDに脆弱性が確認された。",
+    "遠隔の第三者により任意のコード実行やDoS攻撃を受けるおそれがある。",
+    "修正プログラムの適用や最新バージョンへのアップデートが推奨される。"
+   ],
+   "insight": "Cisco製品を利用するすべての業界のクライアントに対し、VPN機能における脆弱性の速やかな修正プログラム適用と資産管理の徹底が求められる。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov-08"
+   ]
+  },
+  {
+   "id": "5cba00e43b3dd7e1",
+   "source": "IPA",
+   "title": "PHPの脆弱性対策について（2026年12月）",
+   "title_ja": "",
+   "url": "https://www.ipa.go.jp/security/security-alert/2026/alert20261218.html",
+   "published": "2026-12-18T00:00:00+09:00",
+   "summary": [
+    "The PHP Groupが複数の脆弱性を修正するセキュリティリリースを公開した。",
+    "コマンドインジェクションにつながるCriticalな脆弱性が含まれている。",
+    "PHP 8.2.37、8.3.38、8.4.29、8.5.14、8.6.1へのアップデートが推奨される。"
+   ],
+   "insight": "Webアプリケーションや内製システムでPHPを利用するすべての業界のクライアントに対し、最新版へのアップデートや脆弱性管理プロセスの徹底が求められる。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov-08"
+   ]
+  },
   {
    "id": "5d6efcc635f03694",
    "source": "JPCERT/CC",
@@ -326,6 +417,78 @@
    "kind": "vulnerability",
    "tags": [
     "gov-05"
+   ]
+  },
+  {
+   "id": "37de82ceaa355901",
+   "source": "JPCERT/CC",
+   "title": "Weekly Report: 複数のSAP製品に脆弱性",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/wr/2026/wr261216.html#15",
+   "published": "2026-12-16T09:09:00+09:00",
+   "summary": [
+    "JPCERT/CCが週次レポートで複数の製品に関する脆弱性を公開した。",
+    "対象にはSamba、MongoDB、Fortinet、Cisco、Chromeなどが含まれる。",
+    "各開発者が提供する情報に基づき、修正済みのバージョンへの更新が求められる。"
+   ],
+   "insight": "幅広いソフトウェアやネットワーク機器の脆弱性が報じられており、IT資産を保有する全クライアントにおいて、迅速な脆弱性管理とパッチ適用の徹底が求められる。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov-08"
+   ]
+  },
+  {
+   "id": "835242233a3c9922",
+   "source": "JPCERT/CC",
+   "title": "Weekly Report: ManageEngine Applications Managerにリモートコマンド実行につながる脆弱性",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/wr/2026/wr261216.html#16",
+   "published": "2026-12-16T09:09:00+09:00",
+   "summary": [
+    "JPCERT/CCが週報で各種ソフトウェアの脆弱性を公開した。",
+    "SambaやMongoDB、Apacheなどに複数の脆弱性が存在する。",
+    "Fortinet製品やCisco製品などでは脆弱性の悪用が確認されている。"
+   ],
+   "insight": "多くの企業で利用されるミドルウェアやネットワーク機器の脆弱性が含まれており、IT部門における迅速なアップデート適用と資産管理の徹底が求められる。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov"
+   ]
+  },
+  {
+   "id": "42517637b0b08a58",
+   "source": "JPCERT/CC",
+   "title": "Weekly Report: Shibboleth Service Providerにデジタル署名の不適切な検証の脆弱性",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/wr/2026/wr261216.html#17",
+   "published": "2026-12-16T09:09:00+09:00",
+   "summary": [
+    "Sambaなど複数の製品に脆弱性が確認されている",
+    "一部の製品では脆弱性の悪用が確認されている",
+    "当該製品を修正済みバージョンに更新する必要がある"
+   ],
+   "insight": "幅広いソフトウェア製品に関する脆弱性情報であり、IT資産を保有する全クライアントにおいて、迅速なバージョンアップやパッチ適用管理の徹底が必要となる。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov-08"
+   ]
+  },
+  {
+   "id": "c9994ed77fba6f3d",
+   "source": "JPCERT/CC",
+   "title": "Weekly Report: F5 BIG-IP Access Policy Managerにリモートコード実行につながる脆弱性",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/wr/2026/wr261216.html#18",
+   "published": "2026-12-16T09:09:00+09:00",
+   "summary": [
+    "JPCERT/CCがWeekly Report 2026-12-16号を公開した",
+    "Samba、MongoDB、Fortinet製品などの脆弱性情報を掲載",
+    "各製品の脆弱性は修正済みバージョンへの更新で解決する"
+   ],
+   "insight": "多様なソフトウェア製品における複数の脆弱性が報じられており、IT資産を保有する全クライアントにおいて迅速な脆弱性管理とパッチ適用の徹底が求められる。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov-01"
    ]
   },
   {
@@ -1408,6 +1571,7 @@
  ],
  "seen": [
   "001497ca1a9aebfc",
+  "034856133430d8a4",
   "068e604b8fd034a3",
   "075d5c4159d78441",
   "0831e2b4e0d9266c",
@@ -1437,6 +1601,8 @@
   "31f127caeafa8b47",
   "328f6c84014235db",
   "37dadb48fdf29b52",
+  "37de82ceaa355901",
+  "37fd69f8e983c341",
   "384d5819fbd83d2c",
   "396d29eb167b623a",
   "3a08f559ed364eec",
@@ -1444,6 +1610,7 @@
   "3c22c360661bd749",
   "3def97096f7af5e5",
   "3e75917bd2ab1822",
+  "42517637b0b08a58",
   "43ba5ebd94c1467c",
   "44e7a9c1ccaa053c",
   "451ad388f9fcdd66",
@@ -1460,9 +1627,11 @@
   "55f107a07a6ca499",
   "56c456284b2b36b6",
   "5864648db5061d09",
+  "5cba00e43b3dd7e1",
   "5d201a890fa335c4",
   "5d6efcc635f03694",
   "614d0a39370818cc",
+  "64640e60b8190ef7",
   "6540f88ddadeb5ad",
   "6684ec41420f16c3",
   "66bb7e051eee36e0",
@@ -1481,9 +1650,11 @@
   "7de6f0ba36cdec13",
   "8067e85b80631a8f",
   "817dd52010dc6b38",
+  "835242233a3c9922",
   "83b658a43e679124",
   "8691bcac373855ea",
   "8760d799365353b0",
+  "89d71716698a10f9",
   "8abc7e2e3092e3eb",
   "8bfb0e08f61c436f",
   "8de573ba4a221a4a",
@@ -1521,24 +1692,29 @@
   "c3fd491a46d0bf06",
   "c5eedf43a33b62fc",
   "c8159f6d24ac00f7",
+  "c9994ed77fba6f3d",
   "ccf5c040b0fb4ce8",
   "cdbd55e2e95c5aab",
   "cf49ffb567182dbd",
   "cf7dfeb8ddb44986",
   "d060a03f2b5a9e02",
+  "d552a03e811831ff",
   "d79d3a70fc2c1f41",
   "d8d5b936e75f1194",
   "d953d813c0514acd",
   "dcbd4fae6221006c",
   "dd7f474a52447516",
   "df61db678c75b907",
+  "e022b7be03eb717c",
   "e726cf9092060b39",
   "e9d59ade3e89fced",
   "ec9b927207bf9d5e",
   "ecb08844f1b4629f",
+  "ef6f198b4036c5df",
   "f10949dbbb1e9b6e",
   "f16ded69407e2fc7",
   "f1e254a1a1d543d3",
+  "f3226c1a43d24fcf",
   "f97c6cd3aaa90916",
   "fabbf0c0e3629936",
   "fc7025863f2cc458",
