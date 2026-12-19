@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T09:03:28.150836+09:00",
+ "updated": "2026-12-20T08:42:09.204872+09:00",
  "model": "gemini-3.5-flash-lite",
  "items": [
   {
@@ -486,6 +486,96 @@
     "各製品の脆弱性は修正済みバージョンへの更新で解決する"
    ],
    "insight": "多様なソフトウェア製品における複数の脆弱性が報じられており、IT資産を保有する全クライアントにおいて迅速な脆弱性管理とパッチ適用の徹底が求められる。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov-01"
+   ]
+  },
+  {
+   "id": "7453b982e17fbb08",
+   "source": "JPCERT/CC",
+   "title": "Weekly Report: JPCERT/CCが「AI悪用攻撃インフラの追跡から見えた長期的対処の課題について」を公開",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/wr/2026/wr261216.html#19",
+   "published": "2026-12-16T09:09:00+09:00",
+   "summary": [
+    "JPCERT/CCが週次レポートにおいて各種ソフトウェアの脆弱性と更新情報を公開した。",
+    "Samba、MongoDB、Fortinet製品など多数の製品に脆弱性が確認されている。",
+    "各開発者が提供する情報に基づき、修正済みバージョンへの更新が必要である。"
+   ],
+   "insight": "全ての業種のクライアントを対象に、利用しているIT製品の脆弱性情報を迅速に把握し、修正プログラムの適用やバージョンアップを行う管理策に影響します。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov-08"
+   ]
+  },
+  {
+   "id": "882cda5b51f79bea",
+   "source": "JPCERT/CC",
+   "title": "Weekly Report: JPCERT/CCが「攻撃者によるAIリソースの悪用」を公開",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/wr/2026/wr261216.html#20",
+   "published": "2026-12-16T09:09:00+09:00",
+   "summary": [
+    "JPCERT/CCが攻撃者によるAIリソースの悪用に関する情報を公開した。",
+    "週刊レポートにおいてSambaやMongoDBなど複数の製品に関する脆弱性を報じている。",
+    "各製品の脆弱性は修正済みバージョンへの更新により解決すると案内されている。"
+   ],
+   "insight": "すべてのITシステムを保有・利用する組織に対し、各種ソフトウェアやネットワーク機器の脆弱性に対する迅速なパッチ適用とセキュリティ更新管理の徹底を促すものである。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov-08"
+   ]
+  },
+  {
+   "id": "98fefa85b0366ac1",
+   "source": "JPCERT/CC",
+   "title": "Weekly Report: .NET Frameworkにリモートコード実行につながる脆弱性",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/wr/2026/wr261216.html#21",
+   "published": "2026-12-16T09:09:00+09:00",
+   "summary": [
+    "JPCERT/CCが週刊のセキュリティ関連情報を公開しました。",
+    ".NET Frameworkにリモートコード実行の脆弱性が確認されました。",
+    "SambaやMongoDBなど複数の製品に脆弱性が報告されています。"
+   ],
+   "insight": "すべての業界のクライアントにおいて、IT資産管理および脆弱性管理（パッチ適用）のプロセスを徹底し、迅速なアップデートを実施する管理策として重要である。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov-05"
+   ]
+  },
+  {
+   "id": "0665cc9504a5d5fa",
+   "source": "JPCERT/CC",
+   "title": "Weekly Report: 複数のアドビ製品に脆弱性",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/wr/2026/wr261216.html#22",
+   "published": "2026-12-16T09:09:00+09:00",
+   "summary": [
+    "JPCERT/CCが週報で各種ソフトウェアの脆弱性を公開した。",
+    "Samba、MongoDB、Fortinet製品などに複数の脆弱性が含まれる。",
+    "各開発者の提供する情報に基づき修正済みバージョンへの更新が必要である。"
+   ],
+   "insight": "多くのIT機器やソフトウェア製品に脆弱性が確認されており、IT資産を保有する全クライアントにおいて迅速なアップデート管理と脆弱性対応が急務となる。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov"
+   ]
+  },
+  {
+   "id": "cbb5ebf5a31ee8ca",
+   "source": "JPCERT/CC",
+   "title": "Weekly Report: 複数のマイクロソフト製品に脆弱性",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/wr/2026/wr261216.html#23",
+   "published": "2026-12-16T09:09:00+09:00",
+   "summary": [
+    "JPCERT/CCが週刊のセキュリティ関連情報を公開した。",
+    "複数のマイクロソフト製品やサードパーティ製品に脆弱性が確認された。",
+    "各製品の脆弱性は、修正済みのバージョンに更新することで解決する。"
+   ],
+   "insight": "ITシステムを運用する全クライアントに対し、各種ソフトウェアの脆弱性情報の把握と迅速なアップデート適用管理の徹底が求められる。",
    "kind": "vulnerability",
    "tags": [
     "gov-01"
@@ -1572,6 +1662,7 @@
  "seen": [
   "001497ca1a9aebfc",
   "034856133430d8a4",
+  "0665cc9504a5d5fa",
   "068e604b8fd034a3",
   "075d5c4159d78441",
   "0831e2b4e0d9266c",
@@ -1642,6 +1733,7 @@
   "6f39573d63aa0f7b",
   "70158a907b2222ff",
   "710fd8a43d408aaf",
+  "7453b982e17fbb08",
   "7587858b514b00e0",
   "760d17bb986b07e3",
   "76677ced4fda7fa6",
@@ -1654,6 +1746,7 @@
   "83b658a43e679124",
   "8691bcac373855ea",
   "8760d799365353b0",
+  "882cda5b51f79bea",
   "89d71716698a10f9",
   "8abc7e2e3092e3eb",
   "8bfb0e08f61c436f",
@@ -1662,6 +1755,7 @@
   "958fccaf65df7144",
   "9758e2972a6c4a55",
   "98790352293860ea",
+  "98fefa85b0366ac1",
   "9cac160b2394811d",
   "9d4d8a63044ca00d",
   "9da65a25b56814ab",
@@ -1693,6 +1787,7 @@
   "c5eedf43a33b62fc",
   "c8159f6d24ac00f7",
   "c9994ed77fba6f3d",
+  "cbb5ebf5a31ee8ca",
   "ccf5c040b0fb4ce8",
   "cdbd55e2e95c5aab",
   "cf49ffb567182dbd",
