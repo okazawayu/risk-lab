@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T08:42:09.204872+09:00",
+ "updated": "2026-12-21T09:06:39.469249+09:00",
  "model": "gemini-3.5-flash-lite",
  "items": [
   {
@@ -579,6 +579,24 @@
    "kind": "vulnerability",
    "tags": [
     "gov-01"
+   ]
+  },
+  {
+   "id": "e37b881f7ad09687",
+   "source": "JPCERT/CC",
+   "title": "Weekly Report: JPCERT/CCが「2026年に観測した攻撃グループKimsukyによる攻撃活動」を公開",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/wr/2026/wr261216.html#24",
+   "published": "2026-12-16T09:09:00+09:00",
+   "summary": [
+    "JPCERT/CCがSambaやMongoDBなどの複数の製品に関する脆弱性を公開した。",
+    "Fortinet製品やCisco Secure Email Gatewayなどにおいて脆弱性の悪用が確認されている。",
+    "各開発者が提供する情報に基づき、修正済みのバージョンへ迅速に更新する必要がある。"
+   ],
+   "insight": "すべての業種のクライアントにおいて、利用中の各種ソフトウェアやゲートウェイ製品における脆弱性の早期把握とパッチ適用の管理策に影響する。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov-08"
    ]
   },
   {
@@ -1687,6 +1705,7 @@
   "29bef81b1b33612c",
   "2a818c803f1094a3",
   "2c3d85427dbd1f21",
+  "2c6c56b921ea1f1a",
   "2ee76177a2b2e4df",
   "31b8b3e9ba1b5f37",
   "31f127caeafa8b47",
@@ -1712,6 +1731,7 @@
   "4ecb901ccde8e634",
   "50f395e5e66b2649",
   "51b668910897693d",
+  "52f0e2423da36711",
   "5387b79c2cfc240e",
   "54fc16f639eea662",
   "55f05ecac18ff77c",
@@ -1751,6 +1771,7 @@
   "8abc7e2e3092e3eb",
   "8bfb0e08f61c436f",
   "8de573ba4a221a4a",
+  "9243860864bba75f",
   "936977135e51360c",
   "958fccaf65df7144",
   "9758e2972a6c4a55",
@@ -1801,8 +1822,10 @@
   "dd7f474a52447516",
   "df61db678c75b907",
   "e022b7be03eb717c",
+  "e37b881f7ad09687",
   "e726cf9092060b39",
   "e9d59ade3e89fced",
+  "ea1d2a1d3a26641a",
   "ec9b927207bf9d5e",
   "ecb08844f1b4629f",
   "ef6f198b4036c5df",
