@@ -1,7 +1,97 @@
 {
- "updated": "2026-12-22T11:31:24.479328+09:00",
+ "updated": "2026-12-23T09:57:48.142923+09:00",
  "model": "gemini-3.5-flash-lite",
  "items": [
+  {
+   "id": "c6be978d56407ad8",
+   "source": "JPCERT/CC",
+   "title": "Weekly Report: Google Chromeに複数の脆弱性",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/wr/2026/wr261223.html#1",
+   "published": "2026-12-23T09:10:00+09:00",
+   "summary": [
+    "Google Chromeに複数の脆弱性が存在し、更新が必要である。",
+    "SonicWall製品やServiceNow等に悪用の試みが確認された脆弱性がある。",
+    "各種ソフトウェアやハードウェアの脆弱性に対する修正や注意喚起がまとめられている。"
+   ],
+   "insight": "システム運用部門やIT管理者は、自社で利用する製品の脆弱性情報を確認し、速やかに修正プログラムの適用やバージョン更新を実施する必要がある。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov-08"
+   ]
+  },
+  {
+   "id": "3a40d71bf75e8d0a",
+   "source": "JPCERT/CC",
+   "title": "Weekly Report: 複数のSonicWall製品に脆弱性",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/wr/2026/wr261223.html#2",
+   "published": "2026-12-23T09:10:00+09:00",
+   "summary": [
+    "Google Chromeなどに複数の脆弱性が確認された",
+    "SonicWall製品やServiceNowなどの脆弱性で悪用が確認・懸念されている",
+    "各製品の提供者が公開する修正プログラムやアップデートの適用が推奨される"
+   ],
+   "insight": "幅広いソフトウェアやハードウェア製品に脆弱性が確認されているため、IT資産を保有する全企業のシステム管理部門において迅速なパッチ適用管理が求められる。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov"
+   ]
+  },
+  {
+   "id": "8f8d49279e0df744",
+   "source": "JPCERT/CC",
+   "title": "Weekly Report: ServiceNow AI Platformに複数の脆弱性",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/wr/2026/wr261223.html#3",
+   "published": "2026-12-23T09:10:00+09:00",
+   "summary": [
+    "JPCERT/CCが週報で各種製品の複数の脆弱性を公表した",
+    "SonicWallやServiceNow等で悪用の試みが確認されている",
+    "各開発者の提供する情報に基づき修正プログラムの適用が推奨される"
+   ],
+   "insight": "幅広いソフトウェアやハードウェアの脆弱性情報であり、IT資産を保有する全クライアントが迅速なバージョン更新やパッチ適用を行う管理策に影響します。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov-08"
+   ]
+  },
+  {
+   "id": "3cde7a5cbf2d9162",
+   "source": "JPCERT/CC",
+   "title": "Weekly Report: WordPress用プラグインMeta Box AIOなどに不適切な権限管理の脆弱性",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/wr/2026/wr261223.html#4",
+   "published": "2026-12-23T09:10:00+09:00",
+   "summary": [
+    "JPCERT/CCより2026年12月23日号のWeekly Reportが公開された",
+    "Google ChromeやSonicWall、WordPress用プラグイン等に複数の脆弱性が報告されている",
+    "各開発者が提供する情報に基づき、修正済みバージョンへの更新やパッチの適用が推奨される"
+   ],
+   "insight": "幅広いソフトウェアやハードウェア製品に脆弱性が確認されており、IT資産を保有する全ての組織において迅速な脆弱性管理と修正プログラムの適用が求められる。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov-08"
+   ]
+  },
+  {
+   "id": "5c71b9e056b70a1c",
+   "source": "JPCERT/CC",
+   "title": "Weekly Report: ヤマハ製無線LANアクセスポイントに複数の脆弱性",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/wr/2026/wr261223.html#5",
+   "published": "2026-12-23T09:10:00+09:00",
+   "summary": [
+    "JPCERT/CCが週報で各種製品の脆弱性情報を公開した。",
+    "Google ChromeやSonicWall製品などに複数の脆弱性が含まれる。",
+    "各開発者が提供する修正済みバージョンへの更新やパッチ適用が推奨される。"
+   ],
+   "insight": "幅広いソフトウェアやハードウェアの脆弱性情報が含まれており、IT資産を保有するすべてのクライアントにおいて速やかなバージョン確認とアップデート対応の管理が求められます。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov-08"
+   ]
+  },
   {
    "id": "8f65416c5202091e",
    "source": "国家サイバー統括室",
@@ -19,6 +109,62 @@
    "tags": [
     "ir-08",
     "gov-01"
+   ]
+  },
+  {
+   "id": "8d7eca33fa17297d",
+   "source": "経済産業省",
+   "title": "電力・ガス取引監視等委員会ウェブサイトへの不正アクセスによる個人情報の漏えいの可能性について",
+   "title_ja": "",
+   "url": "https://www.meti.go.jp/press/2026/12/20261222004.html",
+   "published": "2026-12-22T12:00:00+09:00",
+   "summary": [
+    "電力・ガス取引監視等委員会のウェブサイトが不正アクセスを受けた。",
+    "外部専門機関の調査の結果、個人情報が漏えいした可能性があることを確認した。",
+    "プラットフォームの刷新やアクセス制御の見直しによる再発防止策を進めている。"
+   ],
+   "insight": "エネルギー業界や行政関連のクライアントに対し、Webシステムの脆弱性管理やサプライチェーン経由の不正アクセス対策、インシデント発生時の公表・通知プロセスの管理策で影響する。",
+   "kind": "threat",
+   "tags": [
+    "ir-04",
+    "ir-06",
+    "ir-10"
+   ]
+  },
+  {
+   "id": "1dd3aff26b72f121",
+   "source": "経済産業省",
+   "title": "産業構造審議会 通商・貿易分科会 安全保障貿易管理小委員会において「中間報告」を取りまとめました",
+   "title_ja": "",
+   "url": "https://www.meti.go.jp/press/2026/12/20261222002.html",
+   "published": "2026-12-22T12:00:00+09:00",
+   "summary": [
+    "安全保障貿易管理小委員会が安全保障貿易管理のあり方に関する「中間報告」を取りまとめた。",
+    "重要技術の流出懸念や高度な情報処理能力の提供への対応など新たな課題が議論された。",
+    "技術管理の強化、罰則の見直し、迂回輸出防止などの制度・運用見直しに関する提言がなされた。"
+   ],
+   "insight": "製造業やハイテク産業のクライアントに対し、技術流出防止やサプライチェーンにおける安全保障貿易管理のコンプライアンス体制構築の観点で影響する。",
+   "kind": "policy",
+   "tags": [
+    "gov-08"
+   ]
+  },
+  {
+   "id": "8f5385494be468aa",
+   "source": "IPA",
+   "title": "「Movable Type」における複数の脆弱性について（JVN#87281170）",
+   "title_ja": "",
+   "url": "https://www.ipa.go.jp/security/security-alert/2026/20261222-jvn.html",
+   "published": "2026-12-22T00:00:00+09:00",
+   "summary": [
+    "Movable Typeにコードインジェクション等の複数の脆弱性が存在する。",
+    "悪用された場合、任意のPerlコードやSQLの実行、情報漏えい等の恐れがある。",
+    "開発者が提供する情報をもとに最新版へアップデートする必要がある。"
+   ],
+   "insight": "Movable Typeを利用するすべての企業クライアントに対し、速やかなバージョンアップまたはパッチ適用の実施を促す管理策として影響します。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov-08"
    ]
   },
   {
@@ -1754,6 +1900,7 @@
   "1d39bc00b3a7ab70",
   "1d5b91be8f62cd11",
   "1d69aeee4e6bff5d",
+  "1dd3aff26b72f121",
   "1e3d629ad42bc041",
   "2088530cea2577b2",
   "20d4af441f8133ad",
@@ -1774,10 +1921,13 @@
   "384d5819fbd83d2c",
   "396d29eb167b623a",
   "3a08f559ed364eec",
+  "3a40d71bf75e8d0a",
   "3a876343d1de8748",
   "3c22c360661bd749",
+  "3cde7a5cbf2d9162",
   "3def97096f7af5e5",
   "3e75917bd2ab1822",
+  "3efa0e99f712770c",
   "42517637b0b08a58",
   "43ba5ebd94c1467c",
   "44e7a9c1ccaa053c",
@@ -1796,6 +1946,8 @@
   "55f107a07a6ca499",
   "56c456284b2b36b6",
   "5864648db5061d09",
+  "5bd09ad18015b982",
+  "5c71b9e056b70a1c",
   "5cba00e43b3dd7e1",
   "5d201a890fa335c4",
   "5d6efcc635f03694",
@@ -1828,8 +1980,11 @@
   "89d71716698a10f9",
   "8abc7e2e3092e3eb",
   "8bfb0e08f61c436f",
+  "8d7eca33fa17297d",
   "8de573ba4a221a4a",
+  "8f5385494be468aa",
   "8f65416c5202091e",
+  "8f8d49279e0df744",
   "9243860864bba75f",
   "936977135e51360c",
   "958fccaf65df7144",
@@ -1867,6 +2022,7 @@
   "c3fd491a46d0bf06",
   "c5d5d4074760e10c",
   "c5eedf43a33b62fc",
+  "c6be978d56407ad8",
   "c8159f6d24ac00f7",
   "c9994ed77fba6f3d",
   "cbb5ebf5a31ee8ca",
