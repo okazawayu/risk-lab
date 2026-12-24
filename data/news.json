@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T09:57:48.142923+09:00",
+ "updated": "2026-12-24T10:05:12.618793+09:00",
  "model": "gemini-3.5-flash-lite",
  "items": [
   {
@@ -87,6 +87,96 @@
     "各開発者が提供する修正済みバージョンへの更新やパッチ適用が推奨される。"
    ],
    "insight": "幅広いソフトウェアやハードウェアの脆弱性情報が含まれており、IT資産を保有するすべてのクライアントにおいて速やかなバージョン確認とアップデート対応の管理が求められます。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov-08"
+   ]
+  },
+  {
+   "id": "e05efa61d169e95a",
+   "source": "JPCERT/CC",
+   "title": "Weekly Report: GroupSessionに複数の脆弱性",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/wr/2026/wr261223.html#6",
+   "published": "2026-12-23T09:10:00+09:00",
+   "summary": [
+    "JPCERT/CCよりセキュリティ関連の週報が公開された。",
+    "Google ChromeやSonicWallなど複数の製品に脆弱性が確認されている。",
+    "各製品のベンダより修正プログラムの適用やバージョン更新が呼びかけられている。"
+   ],
+   "insight": "ITシステムを運用する全般のクライアントに対し、利用製品の脆弱性情報の確認と速やかなアップデート適用管理を促す論点となる。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov-08"
+   ]
+  },
+  {
+   "id": "e7fb43e76390d9e8",
+   "source": "JPCERT/CC",
+   "title": "Weekly Report: Hinemosに認証不備の脆弱性",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/wr/2026/wr261223.html#7",
+   "published": "2026-12-23T09:10:00+09:00",
+   "summary": [
+    "JPCERT/CCがGoogle ChromeやSonicWall製品などの脆弱性を公開した。",
+    "複数の製品で脆弱性の悪用やその試みが確認されている。",
+    "該当製品の利用者に対し、修正プログラムの適用や更新を呼びかけている。"
+   ],
+   "insight": "ITシステムを運用するあらゆる業態のクライアントに対し、ソフトウェアやハードウェアの迅速な脆弱性修正・更新管理の徹底を促す管理策として影響する。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov-08"
+   ]
+  },
+  {
+   "id": "fc202531da909247",
+   "source": "JPCERT/CC",
+   "title": "Weekly Report: Barracuda Email Security Gatewayに重要な機能に対する認証の欠如の脆弱性",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/wr/2026/wr261223.html#8",
+   "published": "2026-12-23T09:10:00+09:00",
+   "summary": [
+    "JPCERT/CCが週報で各種製品の脆弱性情報を公開した。",
+    "Google ChromeやSonicWall、ServiceNow等に脆弱性が存在する。",
+    "修正済みのバージョンへの更新やパッチの適用が推奨されている。"
+   ],
+   "insight": "多くの組織で利用されるソフトウェアやネットワーク機器の脆弱性情報であり、IT部門や運用部門における迅速なパッチ適用管理に影響する。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov-08"
+   ]
+  },
+  {
+   "id": "fa68f2959dd398da",
+   "source": "JPCERT/CC",
+   "title": "Weekly Report: Drupal coreに不適切な権限チェックの脆弱性",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/wr/2026/wr261223.html#9",
+   "published": "2026-12-23T09:10:00+09:00",
+   "summary": [
+    "JPCERT/CCが週報で各種ソフトウェアの脆弱性を公開",
+    "Google ChromeやSonicWallなどに複数の脆弱性",
+    "修正プログラムの適用やバージョン更新を呼びかけ"
+   ],
+   "insight": "システム運用の担当者およびIT資産を管理する全業界のクライアントに対し、迅速な脆弱性情報の把握と修正プログラムの適用管理が求められます。",
+   "kind": "vulnerability",
+   "tags": [
+    "gov-01"
+   ]
+  },
+  {
+   "id": "52343f9c7a768e78",
+   "source": "JPCERT/CC",
+   "title": "Weekly Report: NECパーソナルコンピュータ製タブレットのAndroid Verified Boot機能に既知のテスト用鍵がそのまま使用されている問題",
+   "title_ja": "",
+   "url": "https://www.jpcert.or.jp/wr/2026/wr261223.html#10",
+   "published": "2026-12-23T09:10:00+09:00",
+   "summary": [
+    "JPCERT/CCが週報で各種ソフトウェアや製品の脆弱性とセキュリティ情報を公開した。",
+    "Google Chrome、SonicWall製品、ServiceNow AI Platformなどに複数の脆弱性が確認された。",
+    "NECパーソナルコンピュータ製タブレットのAVB機能にテスト用鍵がそのまま使用されている問題などが含まれる。"
+   ],
+   "insight": "幅広いソフトウェアやハードウェアの脆弱性情報が含まれており、自社やクライアントで利用中の製品について速やかなアップデートやパッチ適用を確認する必要がある。",
    "kind": "vulnerability",
    "tags": [
     "gov-08"
@@ -1939,6 +2029,7 @@
   "4ecb901ccde8e634",
   "50f395e5e66b2649",
   "51b668910897693d",
+  "52343f9c7a768e78",
   "52f0e2423da36711",
   "5387b79c2cfc240e",
   "54fc16f639eea662",
@@ -1946,6 +2037,7 @@
   "55f107a07a6ca499",
   "56c456284b2b36b6",
   "5864648db5061d09",
+  "5a81fb27d9a5eb96",
   "5bd09ad18015b982",
   "5c71b9e056b70a1c",
   "5cba00e43b3dd7e1",
@@ -1963,7 +2055,9 @@
   "6f39573d63aa0f7b",
   "70158a907b2222ff",
   "710fd8a43d408aaf",
+  "718f459a2d470530",
   "7453b982e17fbb08",
+  "747449e91c6fa79d",
   "7587858b514b00e0",
   "760d17bb986b07e3",
   "76677ced4fda7fa6",
@@ -2024,6 +2118,7 @@
   "c5eedf43a33b62fc",
   "c6be978d56407ad8",
   "c8159f6d24ac00f7",
+  "c82bc31528af8e9d",
   "c9994ed77fba6f3d",
   "cbb5ebf5a31ee8ca",
   "ccf5c040b0fb4ce8",
@@ -2037,11 +2132,15 @@
   "d8d5b936e75f1194",
   "d953d813c0514acd",
   "dcbd4fae6221006c",
+  "dd432f058c779e74",
   "dd7f474a52447516",
   "df61db678c75b907",
   "e022b7be03eb717c",
+  "e05efa61d169e95a",
+  "e1d932b19c07ea5b",
   "e37b881f7ad09687",
   "e726cf9092060b39",
+  "e7fb43e76390d9e8",
   "e9d59ade3e89fced",
   "ea1d2a1d3a26641a",
   "ec9b927207bf9d5e",
@@ -2053,8 +2152,11 @@
   "f3226c1a43d24fcf",
   "f47f4b7da0d1d56f",
   "f97c6cd3aaa90916",
+  "fa68f2959dd398da",
   "fabbf0c0e3629936",
+  "fc202531da909247",
   "fc7025863f2cc458",
+  "feb869232c8ff366",
   "ff2126a83f7ada21",
   "ff7122ab1712c071"
  ]
