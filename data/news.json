@@ -1,7 +1,45 @@
 {
- "updated": "2026-12-30T10:45:06.866746+09:00",
+ "updated": "2026-12-31T10:28:38.334822+09:00",
  "model": "gemini-3.5-flash-lite",
  "items": [
+  {
+   "id": "94069e35cc18c186",
+   "source": "NIST CSRC",
+   "title": "Cryptographic Algorithm Transition Timelines",
+   "title_ja": "暗号アルゴリズム移行タイムラインの加速",
+   "url": "https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition",
+   "published": "2026-12-30T12:00:00+09:00",
+   "summary": [
+    "米国の複数機関がポスト量子暗号（PQC）への移行を優先する共同声明を発表した。",
+    "NISTは量子脆弱性のある公開鍵暗号からPQCへの移行スケジュールを前倒しで改定した。",
+    "2027年末や2028年末など、レガシー暗号の非推奨化や禁止の期日が明示された。"
+   ],
+   "insight": "すべての業界のクライアントに対して、暗号資産やセキュリティ製品のライフサイクル管理、および次世代暗号（PQC）への移行計画の策定において影響を与える。",
+   "kind": "policy",
+   "tags": [
+    "gov-09",
+    "gov"
+   ]
+  },
+  {
+   "id": "dc0c7bd03479db5e",
+   "source": "CISA",
+   "title": "USG Follow-Up Joint Statement on Post Quantum Cryptography",
+   "title_ja": "ポスト量子暗号に関する米国政府共同声明のフォローアップ",
+   "url": "https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography",
+   "published": "2026-12-30T12:00:00+00:00",
+   "summary": [
+    "米政府機関はポスト量子暗号への移行加速を強く要請した",
+    "DSAや一部の楕円曲線暗号等の特定アルゴリズムの早期移行を推奨",
+    "高価値資産や機密性の高い長期データを優先して移行すべきとしている"
+   ],
+   "insight": "重要インフラや金融など長期的な機密データ保持が求められるクライアントに対し、暗号資産の棚卸しと耐量子暗号（PQC）への移行計画の策定を促す論点に影響します。",
+   "kind": "policy",
+   "tags": [
+    "gov-03",
+    "gov-05"
+   ]
+  },
   {
    "id": "fe85f88e57764739",
    "source": "NIST CSRC",
@@ -2547,6 +2585,7 @@
   "91909b01e947309e",
   "9243860864bba75f",
   "936977135e51360c",
+  "94069e35cc18c186",
   "958fccaf65df7144",
   "9758e2972a6c4a55",
   "98790352293860ea",
@@ -2607,6 +2646,7 @@
   "d79d3a70fc2c1f41",
   "d8d5b936e75f1194",
   "d953d813c0514acd",
+  "dc0c7bd03479db5e",
   "dcbd4fae6221006c",
   "dd432f058c779e74",
   "dd7f474a52447516",
